@@ -1,0 +1,38 @@
+// Local state: free-export counter, Pro flag, email session, recent stencils. Nothing leaves the device.
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { Params, Stroke } from './api';
+
+export const FREE_EXPORTS = 3;
+const KEY = 'tattoostencil.v1';
+
+export interface Recent { id: string; uri: string; art?: string; w: number; h: number; params: Params; strokes: Stroke[] } // art = saved HD line art
+// exports = free exports used; done = all successful exports (rating prompt); stenciled = first stencil seen
+// hd = user's answer to "send pictures to Google Gemini for HD lines?" (undefined = not asked yet); session = email sign-in
+export interface Session { user: string; token: string; email: string }
+interface State { exports: number; done: number; stenciled: boolean; rated: boolean; pro: boolean; hd?: boolean; session?: Session; recent: Recent[] }
+
+let state: State = { exports: 0, done: 0, stenciled: false, rated: false, pro: false, recent: [] };
+const subs = new Set<() => void>();
+
+export const get = () => state;
+export function set(patch: Partial<State>) {
+  state = { ...state, ...patch };
+  subs.forEach((f) => f());
+  AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
+}
+export const subscribe = (f: () => void) => { subs.add(f); return () => { subs.delete(f); }; };
+
+export async function load() {
+  try {
+    const raw = await AsyncStorage.getItem(KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch { /* first run */ }
+  subs.forEach((f) => f());
+}
+
+export const freeLeft = () => Math.max(0, FREE_EXPORTS - state.exports);
+export const canExport = () => state.pro || freeLeft() > 0;
+
+export function remember(r: Recent) {
+  set({ recent: [r, ...state.recent.filter((x) => x.id !== r.id)].slice(0, 30) });
+}
