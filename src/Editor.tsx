@@ -45,18 +45,30 @@ export default function Editor({ src, init, onBack, onPaywall }: {
   // Working source: HD line art once per picked image (server quota), else the original -> basic stencil.
   const [b64, setB64] = useState(src.hd ? src.b64 : '');
   const art = useRef<string | undefined>(init?.art);
+  const [gen, setGen] = useState(0); // bump = draw a new HD version (costs 1 HD)
+  const [limit, setLimit] = useState(false);
+  const b64Prev = useRef(''); // shown again if a new HD version can't be drawn
 
   useEffect(() => {
     if (b64) return;
     let on = true;
     setBusy(true);
     userId().then(async (u) => (u && await consent()) ? redraw(src.b64, u) : {}).then(async (r: Awaited<ReturnType<typeof redraw>>) => {
-      if (r.limit) setNote(t(r.limit === 'pro' ? 'basicPro' : 'basicFree'));
-      if (r.b64) art.current = await saveArt(src.id, r.b64).catch(() => undefined);
-      if (on) setB64(r.b64 ?? src.b64);
+      if (r.limit) { setNote(t(r.limit === 'pro' ? 'basicPro' : 'basicFree')); setLimit(true); }
+      if (r.limit === 'free') onPaywall(); // free HD used up: show plans now, not only after the 3rd export
+      if (r.b64) art.current = await saveArt(`${src.id}${gen ? `-${gen}` : ''}`, r.b64).catch(() => undefined);
+      if (on) setB64(r.b64 ?? (gen ? b64Prev.current : src.b64));
     });
     return () => { on = false; };
-  }, []);
+  }, [gen]);
+  function newHd() {
+    const go = () => { b64Prev.current = b64; setB64(''); setGen((g) => g + 1); };
+    Alert.alert(t('newHdAsk'), '', [{ text: t('close'), style: 'cancel' }, { text: t('yes'), onPress: go }]);
+  }
+  function back() {
+    if (img) remember({ id: src.id, uri: src.uri, art: art.current, w: src.w, h: src.h, params, strokes });
+    onBack();
+  }
 
   useEffect(() => {
     if (!b64) return;
@@ -123,7 +135,7 @@ export default function Editor({ src, init, onBack, onPaywall }: {
     <View style={{ flex: 1 }}>
       <Image source={require('../assets/pattern.png')} resizeMode="repeat" style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', opacity: 0.07 }} />
       <View style={[s.row, { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 8 }]}>
-        <Pressable onPress={onBack} accessibilityRole="button" hitSlop={12}><Text style={{ color: C.text, fontSize: 16 }}>‹ {t('back')}</Text></Pressable>
+        <Pressable onPress={back} accessibilityRole="button" hitSlop={12}><Text style={{ color: C.text, fontSize: 16 }}>‹ {t('back')}</Text></Pressable>
         {!get().pro && <Text style={{ color: C.dim, fontSize: 13 }}>{t('freeLeft', { n: freeLeft() })}</Text>}
       </View>
 
@@ -145,10 +157,16 @@ export default function Editor({ src, init, onBack, onPaywall }: {
       </View>
       {!!err && <Text style={{ color: C.accent, textAlign: 'center', margin: 8 }}>{err}</Text>}
       {!!note && <Text style={{ color: C.dim, textAlign: 'center', margin: 4 }}>{note}</Text>}
+      {limit && !get().pro && <Pressable onPress={onPaywall} accessibilityRole="button" style={{ alignSelf: 'center', marginBottom: 4 }}>
+        <Text style={{ color: C.accent, fontWeight: '700', textDecorationLine: 'underline' }}>{t('getHd')}</Text>
+      </Pressable>}
 
       <ScrollView style={{ maxHeight: '46%', backgroundColor: 'rgba(14,14,16,0.92)', borderTopWidth: 1, borderTopColor: C.line }} contentContainerStyle={{ padding: 16, paddingTop: 8 }}>
         <Seg<Mode> value={params.mode} onChange={(mode) => p({ mode })}
           options={[{ id: 'outline', label: t('outline') }, { id: 'shade', label: t('shade') }, { id: 'bold', label: t('bold') }]} />
+        {!!art.current && Platform.OS !== 'web' && <View style={[s.row, { marginTop: 10 }]}>
+          <Btn label={t('newHd')} onPress={newHd} disabled={busy} />
+        </View>}
         <Text style={s.label}>{t('detail')}</Text>
         <Slider minimumValue={0} maximumValue={1} step={0.05} value={params.detail} onSlidingComplete={(detail) => p({ detail })}
           minimumTrackTintColor={C.accent} maximumTrackTintColor={C.line} thumbTintColor={C.accent} />

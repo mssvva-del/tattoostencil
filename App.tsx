@@ -1,10 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { Alert, Platform, View } from 'react-native';
+import { Alert, Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Editor from './src/Editor';
 import { pickImage, reopen, type Source } from './src/files';
 import Home from './src/Home';
+import Menu from './src/Menu';
 import { t } from './src/i18n';
 import Paywall from './src/Paywall';
 import { initPurchases, mark } from './src/purchases';
@@ -16,6 +17,7 @@ export default function App() {
   const [src, setSrc] = useState<Source | null>(null);
   const [init, setInit] = useState<Recent | undefined>();
   const [paywall, setPaywall] = useState(false);
+  const [menu, setMenu] = useState(false);
   useEffect(() => { load().then(initPurchases); }, []);
 
   async function pick(camera: boolean) {
@@ -25,7 +27,7 @@ export default function App() {
     } catch { Alert.alert(t('error')); }
   }
   async function open(r: Recent) {
-    try { setInit(r); setSrc({ id: r.id, uri: r.uri, w: r.w, h: r.h, b64: await reopen(r.art ?? r.uri), hd: !!r.art }); } catch { Alert.alert(t('error')); }
+    try { setMenu(false); setInit(r); setSrc({ id: r.id, uri: r.uri, w: r.w, h: r.h, b64: await reopen(r.art ?? r.uri), hd: !!r.art }); } catch { Alert.alert(t('error')); }
   }
 
   return (
@@ -33,9 +35,11 @@ export default function App() {
       <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
         <StatusBar style="light" />
         <View style={{ flex: 1, width: '100%', maxWidth: 720, alignSelf: 'center' }}>
-          {paywall ? <Paywall onClose={() => setPaywall(false)} />
-            : src ? <Editor key={src.id} src={src} init={init} onBack={() => setSrc(null)} onPaywall={() => { mark('paywall_seen'); setPaywall(true); }} />
-              : <Home recent={Platform.OS === 'web' ? [] : state.recent} onPick={pick} onOpen={open} />}
+          {src ? <Editor key={src.id} src={src} init={init} onBack={() => setSrc(null)} onPaywall={() => { mark('paywall_seen'); setPaywall(true); }} />
+            : menu ? <Menu recent={state.recent} onOpen={open} onPlans={() => setPaywall(true)} onClose={() => setMenu(false)} />
+              : <Home recent={Platform.OS === 'web' ? [] : state.recent} onPick={pick} onOpen={open} onMenu={() => setMenu(true)} />}
+          {/* over the editor, not instead of it: closing must not re-run the HD redraw */}
+          {paywall && <View style={[StyleSheet.absoluteFill, { backgroundColor: C.bg }]}><Paywall onClose={() => setPaywall(false)} /></View>}
         </View>
       </SafeAreaView>
     </SafeAreaProvider>

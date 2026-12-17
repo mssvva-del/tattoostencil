@@ -34,12 +34,17 @@ function Hero() {
   );
 }
 
-export default function Home({ recent, onPick, onOpen }: { recent: Recent[]; onPick: (camera: boolean) => void; onOpen: (r: Recent) => void }) {
+export default function Home({ recent, onPick, onOpen, onMenu }: { recent: Recent[]; onPick: (camera: boolean) => void; onOpen: (r: Recent) => void; onMenu: () => void }) {
   return (
     <View style={{ flex: 1 }}>
       <Image source={PATTERN} resizeMode="repeat" style={[StyleSheet.absoluteFill, { opacity: 0.07, width: '100%', height: '100%' }]} />
       <ScrollView contentContainerStyle={{ padding: 20, paddingTop: 28, paddingBottom: 40 }}>
-        <Text style={h.title}>Tattoo<Text style={{ color: C.accent }}>Stencil</Text></Text>
+        <View style={[s.row, { justifyContent: 'space-between' }]}>
+          <Text style={h.title}>Tattoo<Text style={{ color: C.accent }}>Stencil</Text></Text>
+          <Pressable onPress={onMenu} accessibilityRole="button" accessibilityLabel={t('menu')} hitSlop={12} style={h.menu}>
+            <Text style={{ color: C.text, fontSize: 22, lineHeight: 24 }}>☰</Text>
+          </Pressable>
+        </View>
         <Text style={h.tagline}>{t('tagline')}</Text>
 
         <Hero />
@@ -60,11 +65,11 @@ export default function Home({ recent, onPick, onOpen }: { recent: Recent[]; onP
         <Text style={{ color: C.dim, fontSize: 12, marginTop: 18, textAlign: 'center' }}>{t('privacy')}</Text>
 
         {recent.length > 0 && <>
-          <Text style={[s.label, { marginTop: 28, fontSize: 15 }]}>{t('recent')}</Text>
+          <Text style={[s.label, { marginTop: 28, fontSize: 15 }]}>{t('myWorks')}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {recent.map((r) => (
-              <Pressable key={r.id} onPress={() => onOpen(r)} accessibilityRole="button" accessibilityLabel={t('recent')}>
-                <Image source={{ uri: r.uri }} style={{ width: 100, height: 100, borderRadius: 12, backgroundColor: C.card, borderWidth: 1, borderColor: C.line }} />
+              <Pressable key={r.id} onPress={() => onOpen(r)} accessibilityRole="button" accessibilityLabel={t('myWorks')}>
+                <Image source={{ uri: r.art ?? r.uri }} style={{ width: 100, height: 100, borderRadius: 12, backgroundColor: C.card, borderWidth: 1, borderColor: C.line }} />
               </Pressable>
             ))}
           </View>
@@ -86,5 +91,6 @@ const h = StyleSheet.create({
   chipOn: { backgroundColor: C.accent },
   feature: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 14, backgroundColor: 'rgba(26,26,31,0.9)', borderWidth: 1, borderColor: C.line },
   dot: { width: 38, height: 38, lineHeight: 38, borderRadius: 19, textAlign: 'center', overflow: 'hidden', backgroundColor: 'rgba(139,108,255,0.18)', color: C.accent, fontWeight: '800', fontSize: 14 },
+  menu: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
   featureText: { color: C.text, fontSize: 15, fontWeight: '600', flex: 1 },
 });

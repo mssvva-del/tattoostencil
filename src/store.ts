@@ -7,9 +7,10 @@ const KEY = 'tattoostencil.v1';
 
 export interface Recent { id: string; uri: string; art?: string; w: number; h: number; params: Params; strokes: Stroke[] } // art = saved HD line art
 // exports = free exports used; done = all successful exports (rating prompt); stenciled = first stencil seen
+// lang = language picked in the menu (undefined = phone language)
 // hd = user's answer to "send pictures to Google Gemini for HD lines?" (undefined = not asked yet); session = email sign-in
 export interface Session { user: string; token: string; email: string }
-interface State { exports: number; done: number; stenciled: boolean; rated: boolean; pro: boolean; hd?: boolean; session?: Session; recent: Recent[] }
+interface State { exports: number; done: number; stenciled: boolean; rated: boolean; pro: boolean; hd?: boolean; lang?: string; session?: Session; recent: Recent[] }
 
 let state: State = { exports: 0, done: 0, stenciled: false, rated: false, pro: false, recent: [] };
 const subs = new Set<() => void>();

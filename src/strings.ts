@@ -1,5 +1,6 @@
 // UI strings, 10 store languages. English is the fallback for any missing key.
 const en = {
+  menu: "Menu", myWorks: "My stencils", noWorks: "Your stencils will appear here.", plans: "Plans & HD", language: "Language", langAuto: "Phone language", rate: "Rate the app", support: "Help & feedback", newHd: "↻ New HD version", newHdAsk: "Draw a new HD version? It uses 1 HD.", getHd: "Get more HD", yes: "Draw",
   perMonth: "/ month", perYear: "/ year", signInHave: "Bought a plan on the website? Sign in with email", deleteAccount: "Delete account", deleteAsk: "Delete your account and its HD balance? Cancel store subscriptions in App Store or Google Play settings.",
   webTitle: "Choose your plan", webHd: "HD line art from any photo or sketch. Unused HD carry over to next month.", hdMonth: "{n} HD a month", studioSub: "up to 3 artists", pack: "+20 HD, never expire", signedAs: "Signed in as {e}.", signOut: "Sign out", signInAsk: "Sign in with your email to subscribe.", codeLabel: "Code from the email", signInBtn: "Sign in", badCode: "Wrong or expired code. Try again.", sendCode: "Send code", codeSent: "We sent a 6-digit code. Check your inbox and spam.", webRenew: "Renews automatically, cancel anytime from your receipt email. 30-day money-back on the first payment.",
   tagline: 'Photo or sketch → clean stencil, true size, ready to print',
@@ -24,7 +25,7 @@ const en = {
   pdf: 'Export PDF',
   png: 'Export PNG',
   working: 'Making your stencil…',
-  basicFree: 'Free HD line art used up — basic stencil. Pro: 100 HD a month.', basicPro: 'Monthly HD limit reached — basic stencil until next month.',
+  basicFree: 'Free HD line art used up — basic stencil. Plans from 100 HD a month.', basicPro: 'Monthly HD limit reached — basic stencil until next month.',
   hdTitle: 'HD line art', hdAsk: 'To draw HD stencil lines, your picture is sent to Google Gemini. It is not stored by us or used to train models.', hdAllow: 'Allow', hdBasic: 'Basic only',
   error: 'Could not process the image. Check your connection and try again.',
   freeLeft: '{n} free exports left',
@@ -51,6 +52,7 @@ export type Key = keyof typeof en;
 type Table = Partial<Record<Key, string>>;
 
 const es: Table = {
+  menu: "Menú", myWorks: "Mis plantillas", noWorks: "Tus plantillas aparecerán aquí.", plans: "Planes y HD", language: "Idioma", langAuto: "Idioma del teléfono", rate: "Valorar la app", support: "Ayuda y comentarios", newHd: "↻ Nueva versión HD", newHdAsk: "¿Dibujar una nueva versión HD? Usa 1 HD.", getHd: "Más HD", yes: "Dibujar",
   perMonth: "/ mes", perYear: "/ año", signInHave: "¿Compraste un plan en la web? Inicia sesión con tu email", deleteAccount: "Eliminar cuenta", deleteAsk: "¿Eliminar tu cuenta y su saldo HD? Las suscripciones de la tienda se cancelan en los ajustes de App Store o Google Play.",
   webTitle: "Elige tu plan", webHd: "Líneas HD de cualquier foto o boceto. Las HD sin usar pasan al mes siguiente.", hdMonth: "{n} HD al mes", studioSub: "hasta 3 tatuadores", pack: "+20 HD, sin caducidad", signedAs: "Sesión iniciada: {e}.", signOut: "Cerrar sesión", signInAsk: "Inicia sesión con tu email para suscribirte.", codeLabel: "Código del email", signInBtn: "Entrar", badCode: "Código incorrecto o caducado. Inténtalo de nuevo.", sendCode: "Enviar código", codeSent: "Te enviamos un código de 6 dígitos. Revisa la bandeja de entrada y el spam.", webRenew: "Se renueva automáticamente; cancela cuando quieras desde el email del recibo. Reembolso de 30 días en el primer pago.",
   share: 'Compartir',
@@ -63,7 +65,7 @@ const es: Table = {
   erase: 'Borrador', brush: 'Pincel', undo: 'Deshacer', view: 'Ver', brushSize: 'Tamaño del pincel',
   width: 'Ancho de impresión', paper: 'Papel', mirror: 'Espejo', pdf: 'Exportar PDF', png: 'Exportar PNG',
   working: 'Creando tu plantilla…', error: 'No se pudo procesar la imagen. Revisa la conexión e inténtalo de nuevo.',
-  basicFree: 'HD gratis agotado — plantilla básica. Pro: 100 HD al mes.', basicPro: 'Límite HD del mes alcanzado — plantilla básica hasta el próximo mes.',
+  basicFree: 'HD gratis agotado — plantilla básica. Planes desde 100 HD al mes.', basicPro: 'Límite HD del mes alcanzado — plantilla básica hasta el próximo mes.',
   hdTitle: 'Trazo HD', hdAsk: 'Para dibujar líneas HD, tu imagen se envía a Google Gemini. No la guardamos ni se usa para entrenar modelos.', hdAllow: 'Permitir', hdBasic: 'Solo básico',
   freeLeft: 'Te quedan {n} exportaciones gratis', pro1: 'Plantillas ilimitadas, sin créditos',
   pro2: 'PDF a tamaño real para A4 / Carta e impresoras térmicas', pro3: 'Todos los modos: contorno, sombreado, grueso',
@@ -73,6 +75,7 @@ const es: Table = {
   noCamera: 'Se necesita acceso a la cámara para hacer la foto.', back: 'Atrás', fitted: 'Reducido a {w} cm para caber en la página',
 };
 const pt: Table = {
+  menu: "Menu", myWorks: "Meus estênceis", noWorks: "Seus estênceis aparecerão aqui.", plans: "Planos e HD", language: "Idioma", langAuto: "Idioma do telefone", rate: "Avaliar o app", support: "Ajuda e sugestões", newHd: "↻ Nova versão HD", newHdAsk: "Desenhar uma nova versão HD? Usa 1 HD.", getHd: "Mais HD", yes: "Desenhar",
   perMonth: "/ mês", perYear: "/ ano", signInHave: "Comprou um plano no site? Entre com seu e-mail", deleteAccount: "Excluir conta", deleteAsk: "Excluir sua conta e o saldo de HD? Assinaturas da loja são canceladas nos ajustes da App Store ou do Google Play.",
   webTitle: "Escolha seu plano", webHd: "Traço HD de qualquer foto ou esboço. HD não usados passam para o mês seguinte.", hdMonth: "{n} HD por mês", studioSub: "até 3 tatuadores", pack: "+20 HD, sem validade", signedAs: "Conectado como {e}.", signOut: "Sair", signInAsk: "Entre com seu e-mail para assinar.", codeLabel: "Código do e-mail", signInBtn: "Entrar", badCode: "Código errado ou expirado. Tente de novo.", sendCode: "Enviar código", codeSent: "Enviamos um código de 6 dígitos. Veja a caixa de entrada e o spam.", webRenew: "Renova automaticamente; cancele quando quiser pelo e-mail do recibo. Reembolso em 30 dias no primeiro pagamento.",
   share: 'Compartilhar',
@@ -85,7 +88,7 @@ const pt: Table = {
   erase: 'Borracha', brush: 'Pincel', undo: 'Desfazer', view: 'Ver', brushSize: 'Tamanho do pincel',
   width: 'Largura impressa', paper: 'Papel', mirror: 'Espelhar', pdf: 'Exportar PDF', png: 'Exportar PNG',
   working: 'Criando seu estêncil…', error: 'Não foi possível processar a imagem. Verifique a conexão e tente de novo.',
-  basicFree: 'HD grátis esgotado — estêncil básico. Pro: 100 HD por mês.', basicPro: 'Limite HD do mês atingido — estêncil básico até o próximo mês.',
+  basicFree: 'HD grátis esgotado — estêncil básico. Planos a partir de 100 HD por mês.', basicPro: 'Limite HD do mês atingido — estêncil básico até o próximo mês.',
   hdTitle: 'Traço HD', hdAsk: 'Para desenhar linhas HD, sua imagem é enviada ao Google Gemini. Não a guardamos nem é usada para treinar modelos.', hdAllow: 'Permitir', hdBasic: 'Só básico',
   freeLeft: 'Restam {n} exportações grátis', pro1: 'Estênceis ilimitados, sem créditos',
   pro2: 'PDF em tamanho real para A4 / Carta e impressoras térmicas', pro3: 'Todos os modos: contorno, sombreado, grosso',
@@ -95,6 +98,7 @@ const pt: Table = {
   noCamera: 'É preciso acesso à câmera para tirar a foto.', back: 'Voltar', fitted: 'Reduzido para {w} cm para caber na página',
 };
 const de: Table = {
+  menu: "Menü", myWorks: "Meine Stencils", noWorks: "Deine Stencils erscheinen hier.", plans: "Tarife & HD", language: "Sprache", langAuto: "Telefonsprache", rate: "App bewerten", support: "Hilfe & Feedback", newHd: "↻ Neue HD-Version", newHdAsk: "Neue HD-Version zeichnen? Kostet 1 HD.", getHd: "Mehr HD", yes: "Zeichnen",
   perMonth: "/ Monat", perYear: "/ Jahr", signInHave: "Plan auf der Website gekauft? Mit E-Mail anmelden", deleteAccount: "Konto löschen", deleteAsk: "Konto und HD-Guthaben löschen? Store-Abos kündigst du in den Einstellungen von App Store oder Google Play.",
   webTitle: "Wähle deinen Plan", webHd: "HD-Linien aus jedem Foto oder jeder Skizze. Ungenutzte HD gehen in den nächsten Monat über.", hdMonth: "{n} HD pro Monat", studioSub: "bis zu 3 Artists", pack: "+20 HD, verfallen nie", signedAs: "Angemeldet als {e}.", signOut: "Abmelden", signInAsk: "Melde dich mit deiner E-Mail an, um zu abonnieren.", codeLabel: "Code aus der E-Mail", signInBtn: "Anmelden", badCode: "Falscher oder abgelaufener Code. Bitte erneut versuchen.", sendCode: "Code senden", codeSent: "Wir haben einen 6-stelligen Code gesendet. Prüfe Posteingang und Spam.", webRenew: "Verlängert sich automatisch, jederzeit über die Beleg-E-Mail kündbar. 30 Tage Geld zurück bei der ersten Zahlung.",
   share: 'Teilen',
@@ -107,7 +111,7 @@ const de: Table = {
   erase: 'Radierer', brush: 'Pinsel', undo: 'Rückgängig', view: 'Ansicht', brushSize: 'Pinselgröße',
   width: 'Druckbreite', paper: 'Papier', mirror: 'Spiegeln', pdf: 'PDF exportieren', png: 'PNG exportieren',
   working: 'Dein Stencil wird erstellt…', error: 'Bild konnte nicht verarbeitet werden. Prüfe die Verbindung und versuche es erneut.',
-  basicFree: 'Gratis-HD aufgebraucht — einfacher Stencil. Pro: 100 HD im Monat.', basicPro: 'HD-Monatslimit erreicht — einfacher Stencil bis nächsten Monat.',
+  basicFree: 'Gratis-HD aufgebraucht — einfacher Stencil. Tarife ab 100 HD im Monat.', basicPro: 'HD-Monatslimit erreicht — einfacher Stencil bis nächsten Monat.',
   hdTitle: 'HD-Linien', hdAsk: 'Für HD-Linien wird dein Bild an Google Gemini gesendet. Wir speichern es nicht, und es wird nicht zum Training von Modellen genutzt.', hdAllow: 'Erlauben', hdBasic: 'Nur einfach',
   freeLeft: 'Noch {n} kostenlose Exporte', pro1: 'Unbegrenzte Stencils – keine Credits',
   pro2: 'PDF in Originalgröße für A4 / Letter und Thermodrucker', pro3: 'Alle Modi: Kontur, Schattierung, kräftig',
@@ -117,6 +121,7 @@ const de: Table = {
   noCamera: 'Für ein Foto wird Kamerazugriff benötigt.', back: 'Zurück', fitted: 'Auf {w} cm verkleinert, damit es auf die Seite passt',
 };
 const fr: Table = {
+  menu: "Menu", myWorks: "Mes stencils", noWorks: "Vos stencils apparaîtront ici.", plans: "Offres et HD", language: "Langue", langAuto: "Langue du téléphone", rate: "Noter l'app", support: "Aide et avis", newHd: "↻ Nouvelle version HD", newHdAsk: "Dessiner une nouvelle version HD ? Utilise 1 HD.", getHd: "Plus de HD", yes: "Dessiner",
   perMonth: "/ mois", perYear: "/ an", signInHave: "Forfait acheté sur le site ? Connecte-toi avec ton e-mail", deleteAccount: "Supprimer le compte", deleteAsk: "Supprimer ton compte et ton solde HD ? Les abonnements de la boutique se résilient dans les réglages App Store ou Google Play.",
   webTitle: "Choisissez votre formule", webHd: "Tracé HD à partir de n'importe quelle photo ou esquisse. Les HD non utilisés sont reportés au mois suivant.", hdMonth: "{n} HD par mois", studioSub: "jusqu'à 3 tatoueurs", pack: "+20 HD, sans expiration", signedAs: "Connecté : {e}.", signOut: "Se déconnecter", signInAsk: "Connectez-vous avec votre e-mail pour vous abonner.", codeLabel: "Code reçu par e-mail", signInBtn: "Se connecter", badCode: "Code incorrect ou expiré. Réessayez.", sendCode: "Envoyer le code", codeSent: "Nous avons envoyé un code à 6 chiffres. Vérifiez la boîte de réception et les spams.", webRenew: "Renouvellement automatique, annulable à tout moment depuis l'e-mail du reçu. Remboursement sous 30 jours sur le premier paiement.",
   share: 'Partager',
@@ -129,7 +134,7 @@ const fr: Table = {
   erase: 'Gomme', brush: 'Pinceau', undo: 'Annuler', view: 'Voir', brushSize: 'Taille du pinceau',
   width: "Largeur d'impression", paper: 'Papier', mirror: 'Miroir', pdf: 'Exporter en PDF', png: 'Exporter en PNG',
   working: 'Création de ton stencil…', error: "Impossible de traiter l'image. Vérifie ta connexion et réessaie.",
-  basicFree: 'HD gratuit épuisé — stencil simple. Pro : 100 HD par mois.', basicPro: "Limite HD du mois atteinte — stencil simple jusqu'au mois prochain.",
+  basicFree: 'HD gratuit épuisé — stencil simple. Offres dès 100 HD par mois.', basicPro: "Limite HD du mois atteinte — stencil simple jusqu'au mois prochain.",
   hdTitle: 'Tracé HD', hdAsk: 'Pour tracer des lignes HD, ton image est envoyée à Google Gemini. Nous ne la conservons pas et elle ne sert pas à entraîner des modèles.', hdAllow: 'Autoriser', hdBasic: 'Simple seulement',
   freeLeft: 'Encore {n} exports gratuits', pro1: 'Stencils illimités, sans crédits',
   pro2: 'PDF taille réelle pour A4 / Letter et imprimantes thermiques', pro3: 'Tous les modes : contour, ombrage, épais',
@@ -139,6 +144,7 @@ const fr: Table = {
   noCamera: "L'accès à l'appareil photo est nécessaire.", back: 'Retour', fitted: 'Réduit à {w} cm pour tenir sur la page',
 };
 const it: Table = {
+  menu: "Menu", myWorks: "I miei stencil", noWorks: "I tuoi stencil appariranno qui.", plans: "Piani e HD", language: "Lingua", langAuto: "Lingua del telefono", rate: "Valuta l'app", support: "Aiuto e feedback", newHd: "↻ Nuova versione HD", newHdAsk: "Disegnare una nuova versione HD? Usa 1 HD.", getHd: "Altri HD", yes: "Disegna",
   perMonth: "/ mese", perYear: "/ anno", signInHave: "Hai acquistato un piano sul sito? Accedi con l'email", deleteAccount: "Elimina account", deleteAsk: "Eliminare l'account e il saldo HD? Gli abbonamenti dello store si annullano nelle impostazioni di App Store o Google Play.",
   webTitle: "Scegli il tuo piano", webHd: "Linee HD da qualsiasi foto o schizzo. Gli HD non usati passano al mese successivo.", hdMonth: "{n} HD al mese", studioSub: "fino a 3 tatuatori", pack: "+20 HD, senza scadenza", signedAs: "Accesso come {e}.", signOut: "Esci", signInAsk: "Accedi con la tua email per abbonarti.", codeLabel: "Codice dall'email", signInBtn: "Accedi", badCode: "Codice errato o scaduto. Riprova.", sendCode: "Invia codice", codeSent: "Ti abbiamo inviato un codice di 6 cifre. Controlla posta in arrivo e spam.", webRenew: "Si rinnova automaticamente, annulla quando vuoi dall'email della ricevuta. Rimborso entro 30 giorni sul primo pagamento.",
   share: 'Condividi',
@@ -151,7 +157,7 @@ const it: Table = {
   erase: 'Gomma', brush: 'Pennello', undo: 'Annulla', view: 'Vista', brushSize: 'Dimensione pennello',
   width: 'Larghezza di stampa', paper: 'Carta', mirror: 'Specchio', pdf: 'Esporta PDF', png: 'Esporta PNG',
   working: 'Creo il tuo stencil…', error: "Impossibile elaborare l'immagine. Controlla la connessione e riprova.",
-  basicFree: 'HD gratis esaurito — stencil base. Pro: 100 HD al mese.', basicPro: 'Limite HD del mese raggiunto — stencil base fino al mese prossimo.',
+  basicFree: 'HD gratis esaurito — stencil base. Piani da 100 HD al mese.', basicPro: 'Limite HD del mese raggiunto — stencil base fino al mese prossimo.',
   hdTitle: 'Linee HD', hdAsk: "Per disegnare linee HD, l'immagine viene inviata a Google Gemini. Non la conserviamo e non viene usata per addestrare modelli.", hdAllow: 'Consenti', hdBasic: 'Solo base',
   freeLeft: 'Ancora {n} esportazioni gratuite', pro1: 'Stencil illimitati, senza crediti',
   pro2: 'PDF a misura reale per A4 / Letter e stampanti termiche', pro3: 'Tutte le modalità: contorno, ombreggiatura, spesso',
@@ -161,6 +167,7 @@ const it: Table = {
   noCamera: "Serve l'accesso alla fotocamera per scattare la foto.", back: 'Indietro', fitted: 'Ridotto a {w} cm per stare nella pagina',
 };
 const pl: Table = {
+  menu: "Menu", myWorks: "Moje szablony", noWorks: "Tu pojawią się Twoje szablony.", plans: "Plany i HD", language: "Język", langAuto: "Język telefonu", rate: "Oceń aplikację", support: "Pomoc i opinie", newHd: "↻ Nowa wersja HD", newHdAsk: "Narysować nową wersję HD? Zużywa 1 HD.", getHd: "Więcej HD", yes: "Rysuj",
   perMonth: "/ mies.", perYear: "/ rok", signInHave: "Kupiłeś plan na stronie? Zaloguj się e-mailem", deleteAccount: "Usuń konto", deleteAsk: "Usunąć konto i saldo HD? Subskrypcje ze sklepu anulujesz w ustawieniach App Store lub Google Play.",
   webTitle: "Wybierz plan", webHd: "Linie HD z dowolnego zdjęcia lub szkicu. Niewykorzystane HD przechodzą na kolejny miesiąc.", hdMonth: "{n} HD miesięcznie", studioSub: "do 3 tatuatorów", pack: "+20 HD, bez terminu ważności", signedAs: "Zalogowano jako {e}.", signOut: "Wyloguj", signInAsk: "Zaloguj się e-mailem, aby wykupić subskrypcję.", codeLabel: "Kod z e-maila", signInBtn: "Zaloguj", badCode: "Błędny lub nieważny kod. Spróbuj ponownie.", sendCode: "Wyślij kod", codeSent: "Wysłaliśmy 6-cyfrowy kod. Sprawdź skrzynkę i spam.", webRenew: "Odnawia się automatycznie, anuluj w każdej chwili z e-maila z potwierdzeniem. Zwrot w ciągu 30 dni przy pierwszej płatności.",
   share: 'Udostępnij',
@@ -173,7 +180,7 @@ const pl: Table = {
   erase: 'Gumka', brush: 'Pędzel', undo: 'Cofnij', view: 'Podgląd', brushSize: 'Rozmiar pędzla',
   width: 'Szerokość wydruku', paper: 'Papier', mirror: 'Lustro', pdf: 'Eksportuj PDF', png: 'Eksportuj PNG',
   working: 'Tworzę stencil…', error: 'Nie udało się przetworzyć obrazu. Sprawdź połączenie i spróbuj ponownie.',
-  basicFree: 'Darmowe HD wykorzystane — prosty stencil. Pro: 100 HD miesięcznie.', basicPro: 'Miesięczny limit HD osiągnięty — prosty stencil do przyszłego miesiąca.',
+  basicFree: 'Darmowe HD wykorzystane — prosty stencil. Plany od 100 HD miesięcznie.', basicPro: 'Miesięczny limit HD osiągnięty — prosty stencil do przyszłego miesiąca.',
   hdTitle: 'Linie HD', hdAsk: 'Aby narysować linie HD, obraz jest wysyłany do Google Gemini. Nie przechowujemy go i nie służy do trenowania modeli.', hdAllow: 'Zezwól', hdBasic: 'Tylko prosty',
   freeLeft: 'Zostało {n} darmowych eksportów', pro1: 'Nielimitowane stencile, bez kredytów',
   pro2: 'PDF w prawdziwym rozmiarze na A4 / Letter i drukarki termiczne', pro3: 'Wszystkie tryby: kontur, cieniowanie, gruby',
@@ -183,6 +190,7 @@ const pl: Table = {
   noCamera: 'Potrzebny jest dostęp do aparatu.', back: 'Wstecz', fitted: 'Zmniejszono do {w} cm, by zmieścić się na stronie',
 };
 const nl: Table = {
+  menu: "Menu", myWorks: "Mijn stencils", noWorks: "Je stencils verschijnen hier.", plans: "Abonnementen & HD", language: "Taal", langAuto: "Taal van telefoon", rate: "Beoordeel de app", support: "Hulp & feedback", newHd: "↻ Nieuwe HD-versie", newHdAsk: "Nieuwe HD-versie tekenen? Kost 1 HD.", getHd: "Meer HD", yes: "Tekenen",
   perMonth: "/ maand", perYear: "/ jaar", signInHave: "Abonnement op de website gekocht? Log in met je e-mail", deleteAccount: "Account verwijderen", deleteAsk: "Je account en HD-tegoed verwijderen? Store-abonnementen zeg je op in de instellingen van App Store of Google Play.",
   webTitle: "Kies je abonnement", webHd: "HD-lijnen van elke foto of schets. Ongebruikte HD gaan mee naar de volgende maand.", hdMonth: "{n} HD per maand", studioSub: "tot 3 artiesten", pack: "+20 HD, verlopen nooit", signedAs: "Ingelogd als {e}.", signOut: "Uitloggen", signInAsk: "Log in met je e-mail om te abonneren.", codeLabel: "Code uit de e-mail", signInBtn: "Inloggen", badCode: "Verkeerde of verlopen code. Probeer opnieuw.", sendCode: "Code versturen", codeSent: "We hebben een 6-cijferige code gestuurd. Kijk in je inbox en spam.", webRenew: "Verlengt automatisch, altijd op te zeggen via de bon-e-mail. 30 dagen geld terug op de eerste betaling.",
   share: 'Delen',
@@ -195,7 +203,7 @@ const nl: Table = {
   erase: 'Gum', brush: 'Penseel', undo: 'Ongedaan maken', view: 'Bekijken', brushSize: 'Penseelgrootte',
   width: 'Printbreedte', paper: 'Papier', mirror: 'Spiegelen', pdf: 'PDF exporteren', png: 'PNG exporteren',
   working: 'Je stencil wordt gemaakt…', error: 'Afbeelding kon niet worden verwerkt. Controleer je verbinding en probeer opnieuw.',
-  basicFree: 'Gratis HD op — simpele stencil. Pro: 100 HD per maand.', basicPro: 'HD-maandlimiet bereikt — simpele stencil tot volgende maand.',
+  basicFree: 'Gratis HD op — simpele stencil. Abonnementen vanaf 100 HD per maand.', basicPro: 'HD-maandlimiet bereikt — simpele stencil tot volgende maand.',
   hdTitle: 'HD-lijnen', hdAsk: 'Voor HD-lijnen wordt je afbeelding naar Google Gemini gestuurd. Wij bewaren hem niet en hij wordt niet gebruikt om modellen te trainen.', hdAllow: 'Toestaan', hdBasic: 'Alleen simpel',
   freeLeft: 'Nog {n} gratis exports', pro1: 'Onbeperkt stencils, geen credits',
   pro2: 'PDF op ware grootte voor A4 / Letter en thermische printers', pro3: 'Alle modi: omtrek, schaduw, dik',
@@ -205,6 +213,7 @@ const nl: Table = {
   noCamera: 'Cameratoegang is nodig om een foto te maken.', back: 'Terug', fitted: 'Verkleind tot {w} cm om op de pagina te passen',
 };
 const tr: Table = {
+  menu: "Menü", myWorks: "Şablonlarım", noWorks: "Şablonların burada görünecek.", plans: "Planlar ve HD", language: "Dil", langAuto: "Telefon dili", rate: "Uygulamayı değerlendir", support: "Yardım ve geri bildirim", newHd: "↻ Yeni HD sürüm", newHdAsk: "Yeni bir HD sürüm çizilsin mi? 1 HD kullanır.", getHd: "Daha fazla HD", yes: "Çiz",
   perMonth: "/ ay", perYear: "/ yıl", signInHave: "Planı web sitesinden mi aldın? E-postanla giriş yap", deleteAccount: "Hesabı sil", deleteAsk: "Hesabın ve HD bakiyen silinsin mi? Mağaza aboneliklerini App Store veya Google Play ayarlarından iptal edersin.",
   webTitle: "Planını seç", webHd: "Her fotoğraftan veya eskizden HD çizgi. Kullanılmayan HD sonraki aya devreder.", hdMonth: "Ayda {n} HD", studioSub: "en fazla 3 sanatçı", pack: "+20 HD, süresi dolmaz", signedAs: "{e} olarak giriş yapıldı.", signOut: "Çıkış yap", signInAsk: "Abone olmak için e-postanla giriş yap.", codeLabel: "E-postadaki kod", signInBtn: "Giriş yap", badCode: "Kod yanlış veya süresi dolmuş. Tekrar dene.", sendCode: "Kod gönder", codeSent: "6 haneli bir kod gönderdik. Gelen kutusunu ve spamı kontrol et.", webRenew: "Otomatik yenilenir, makbuz e-postasından istediğin zaman iptal et. İlk ödemede 30 gün para iadesi.",
   share: 'Paylaş',
@@ -217,7 +226,7 @@ const tr: Table = {
   erase: 'Silgi', brush: 'Fırça', undo: 'Geri al', view: 'Görünüm', brushSize: 'Fırça boyutu',
   width: 'Baskı genişliği', paper: 'Kağıt', mirror: 'Ayna', pdf: 'PDF dışa aktar', png: 'PNG dışa aktar',
   working: 'Şablonun hazırlanıyor…', error: 'Görsel işlenemedi. Bağlantını kontrol edip tekrar dene.',
-  basicFree: 'Ücretsiz HD bitti — basit şablon. Pro: ayda 100 HD.', basicPro: 'Aylık HD sınırına ulaşıldı — gelecek aya kadar basit şablon.',
+  basicFree: 'Ücretsiz HD bitti — basit şablon. Planlar ayda 100 HD ile başlar.', basicPro: 'Aylık HD sınırına ulaşıldı — gelecek aya kadar basit şablon.',
   hdTitle: 'HD çizgi', hdAsk: "HD çizgiler için görselin Google Gemini'ye gönderilir. Onu saklamıyoruz ve model eğitiminde kullanılmaz.", hdAllow: 'İzin ver', hdBasic: 'Sadece basit',
   freeLeft: '{n} ücretsiz dışa aktarma kaldı', pro1: 'Sınırsız şablon, kredi yok',
   pro2: 'A4 / Letter ve termal yazıcılar için gerçek boyutlu PDF', pro3: 'Tüm modlar: kontur, gölgeleme, kalın',
@@ -227,6 +236,7 @@ const tr: Table = {
   noCamera: 'Fotoğraf çekmek için kamera izni gerekli.', back: 'Geri', fitted: 'Sayfaya sığması için {w} cm’ye küçültüldü',
 };
 const ja: Table = {
+  menu: "メニュー", myWorks: "マイステンシル", noWorks: "作成したステンシルがここに表示されます。", plans: "プランとHD", language: "言語", langAuto: "端末の言語", rate: "アプリを評価", support: "ヘルプとご意見", newHd: "↻ 新しいHD版", newHdAsk: "新しいHD版を描きますか？1 HDを使います。", getHd: "HDを追加", yes: "描く",
   perMonth: "/ 月", perYear: "/ 年", signInHave: "サイトでプランを購入済み？メールでログイン", deleteAccount: "アカウントを削除", deleteAsk: "アカウントとHD残高を削除しますか？ストアの定期購入はApp StoreまたはGoogle Playの設定で解約してください。",
   webTitle: "プランを選ぶ", webHd: "写真やスケッチからHDライン。未使用のHDは翌月に繰り越し。", hdMonth: "月{n} HD", studioSub: "アーティスト3人まで", pack: "+20 HD・期限なし", signedAs: "{e} でログイン中", signOut: "ログアウト", signInAsk: "メールでログインして購読。", codeLabel: "メールのコード", signInBtn: "ログイン", badCode: "コードが違うか期限切れです。もう一度お試しください。", sendCode: "コードを送信", codeSent: "6桁のコードを送りました。受信トレイと迷惑メールを確認してください。", webRenew: "自動更新。領収メールからいつでも解約できます。初回のお支払いは30日以内なら返金。",
   share: '共有',
@@ -239,7 +249,7 @@ const ja: Table = {
   erase: '消しゴム', brush: 'ブラシ', undo: '元に戻す', view: '表示', brushSize: 'ブラシのサイズ',
   width: '印刷の幅', paper: '用紙', mirror: '反転', pdf: 'PDFを書き出す', png: 'PNGを書き出す',
   working: 'ステンシルを作成中…', error: '画像を処理できませんでした。接続を確認してもう一度お試しください。',
-  basicFree: '無料のHD線画を使い切りました — 簡易ステンシル。Pro：月100回HD。', basicPro: '今月のHD上限に達しました — 来月まで簡易ステンシル。',
+  basicFree: '無料のHD線画を使い切りました — 簡易ステンシル。プランは月100 HDから。', basicPro: '今月のHD上限に達しました — 来月まで簡易ステンシル。',
   hdTitle: 'HD線画', hdAsk: 'HDのステンシル線を描くため、画像をGoogle Geminiに送信します。当社は保存せず、モデルの学習にも使われません。', hdAllow: '許可', hdBasic: '簡易のみ',
   freeLeft: '無料書き出し残り{n}回', pro1: 'ステンシル無制限、クレジット不要',
   pro2: 'A4 / レターとサーマルプリンター用の実寸PDF', pro3: '全モード：輪郭・陰影・太線',
