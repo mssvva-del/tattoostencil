@@ -123,7 +123,7 @@ export default function Editor({ src, init, onBack, onPaywall }: {
         set({ rated: true });
         StoreReview.isAvailableAsync().then((ok) => { if (ok) return StoreReview.requestReview(); }).catch(() => {});
       }
-      if (!canExport()) onPaywall(); // last free export used: offer Pro right away
+      if (!canExport() || (done === 1 && !get().pro)) onPaywall(); // first stencil in hand (Sergey 18.12: offer at the moment of success) or last free export used
     } catch { setErr(t('error')); } finally { setBusy(false); }
   }
 

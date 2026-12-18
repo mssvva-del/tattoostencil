@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Alert, Linking, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { t } from './i18n';
-import { deleteAccount, price, purchase, restore, sendCode, session, signIn, signOut, type Plan } from './purchases';
+import { deleteAccount, hasTrial, price, purchase, restore, sendCode, session, signIn, signOut, type Plan } from './purchases';
 import { Btn, C, s } from './ui';
 
 const SITE = 'https://guidesdaily.com/apps/tattoostencil';
@@ -40,6 +40,7 @@ export default function Paywall({ onClose }: { onClose: () => void }) {
     return ok;
   }
   const plan = (tier === 'pack' ? 'pack20' : `${tier}_${year ? 'year' : 'month'}`) as Plan;
+  const trial = !WEB && hasTrial(plan);
   const buy = async () => { if (await run(() => purchase(plan), t('unavailable')) && !WEB) onClose(); };
   return (
     <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 28, gap: 12 }}>
@@ -64,6 +65,7 @@ export default function Paywall({ onClose }: { onClose: () => void }) {
           </View>
           <Text style={{ color: C.accent, marginTop: 4 }}>{t('hdMonth', { n: p.hd })}{p.sub ? ` · ${t(p.sub)}` : ''}
             {year ? `  −${Math.round((1 - num(p.y) / (num(p.m) * 12)) * 100)}%` : ''}</Text>
+          {year && !WEB && hasTrial(`${p.id}_year` as Plan) && <Text style={{ color: C.text, fontWeight: '800', marginTop: 4 }}>✓ {t('trialBadge')}</Text>}
         </Pressable>
       ))}
       <Pressable onPress={() => setTier('pack')} accessibilityRole="radio" accessibilityState={{ selected: tier === 'pack' }}
@@ -73,7 +75,7 @@ export default function Paywall({ onClose }: { onClose: () => void }) {
         </View>
       </Pressable>
 
-      {(me || !WEB) && <View style={s.row}><Btn primary label={t('subscribe')} disabled={busy} onPress={buy} /></View>}
+      {(me || !WEB) && <View style={s.row}><Btn primary label={t(trial ? 'trialBtn' : 'subscribe')} disabled={busy} onPress={buy} /></View>}
       {me ? (
         <Text style={{ color: C.dim, fontSize: 13, textAlign: 'center' }}>
           {t('signedAs', { e: me.email })}  <Text onPress={() => { signOut(); setMe(null); }} style={{ textDecorationLine: 'underline' }}>{t('signOut')}</Text>
@@ -100,6 +102,7 @@ export default function Paywall({ onClose }: { onClose: () => void }) {
           </View>
         </>
       )}
+      {trial && <Text style={{ color: C.dim, fontSize: 13, textAlign: 'center' }}>{t('trialTerms', { p: price(plan, TIERS.find((x) => plan.startsWith(x.id))!.y) })}</Text>}
       {!!msg && <Text style={{ color: C.accent, textAlign: 'center' }}>{msg}</Text>}
       <View style={[s.row, { justifyContent: WEB ? 'center' : 'space-between', marginTop: 6 }]}>
         {!WEB && <Pressable onPress={() => run(restore, t('unavailable')).then((ok) => ok && onClose())} hitSlop={10}><Text style={{ color: C.dim }}>{t('restore')}</Text></Pressable>}

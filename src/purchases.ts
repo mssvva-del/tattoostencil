@@ -1,6 +1,6 @@
 // RevenueCat on iOS/Android; web = email sign-in + Dodo; QA uses a mock. Empty SDK key = store not connected yet: nothing is sold.
 import { Platform } from 'react-native';
-import RC, { PACKAGE_TYPE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
+import RC, { INTRO_ELIGIBILITY_STATUS, PACKAGE_TYPE, type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
 import { API } from './api';
 import { t } from './i18n';
 import { get, set } from './store';
@@ -95,10 +95,19 @@ export function initPurchases() {
   RC.configure({ apiKey: key });
   RC.addCustomerInfoUpdateListener(sync);
   RC.getCustomerInfo().then(sync).catch(() => {}); // offline: keep the saved flag
-  RC.getOfferings().then((o) => {
+  RC.getOfferings().then(async (o) => {
     for (const p of o.current?.availablePackages ?? []) { const id = pkgOf(p); if (id) pkgs[id] = p; }
+    // 7-day free trial on yearly plans (Sergey 18.12). Android lists only offers the user can still get; iOS asks eligibility.
+    const free = (Object.keys(pkgs) as Plan[]).filter((k) => pkgs[k]!.product.introPrice?.price === 0);
+    const ok = Platform.OS === 'ios' ? await RC.checkTrialOrIntroductoryPriceEligibility(free.map((k) => pkgs[k]!.product.identifier)).catch(() => ({})) : null;
+    for (const k of free) {
+      if (!ok || (ok as Record<string, { status: INTRO_ELIGIBILITY_STATUS }>)[pkgs[k]!.product.identifier]?.status === INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE) trials.add(k);
+    }
   }).catch(() => {});
 }
+const trials = new Set<Plan>();
+/** This plan starts with 7 free days for this user (store says so). Web: never. */
+export const hasTrial = (p: Plan) => trials.has(p);
 
 /** Funnel step on the anonymous RevenueCat customer (install = customer created, purchase = RevenueCat itself).
  *  Only counters and dates, no images or personal data. */
