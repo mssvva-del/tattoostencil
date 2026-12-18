@@ -9,7 +9,7 @@ import Menu from './src/Menu';
 import { t } from './src/i18n';
 import Paywall from './src/Paywall';
 import { initPurchases, mark } from './src/purchases';
-import { get, load, subscribe, type Recent } from './src/store';
+import { get, load, set, subscribe, type Recent } from './src/store';
 import { C } from './src/ui';
 
 export default function App() {
@@ -18,7 +18,13 @@ export default function App() {
   const [init, setInit] = useState<Recent | undefined>();
   const [paywall, setPaywall] = useState(false);
   const [menu, setMenu] = useState(false);
-  useEffect(() => { load().then(initPurchases); }, []);
+  useEffect(() => {
+    load().then(() => {
+      initPurchases();
+      // Soft plans screen once on first launch, with "Not now" (Sergey 18.12, IMPROVEMENTS_2026-12-18 B2). Store prices load meanwhile.
+      if (Platform.OS !== 'web' && !get().pro && !get().intro) { set({ intro: true }); setTimeout(() => { mark('paywall_seen'); setPaywall(true); }, 1500); }
+    });
+  }, []);
 
   async function pick(camera: boolean) {
     try {
