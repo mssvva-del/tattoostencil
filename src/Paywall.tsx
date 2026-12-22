@@ -1,7 +1,7 @@
 // Paywall for app and web: Starter / Pro / Studio, month or year, +20 HD pack (ТЗ v3, Sergey 13.12 «Как в ТЗ»).
 // App: App Store / Google Play via RevenueCat, email sign-in optional (brings a web plan here). Web: email sign-in, then Dodo.
 import { useState } from 'react';
-import { Alert, Linking, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Alert, Linking, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { t } from './i18n';
 import { deleteAccount, hasTrial, price, purchase, restore, sendCode, session, signIn, signOut, type Plan } from './purchases';
 import { Btn, C, s, useBack } from './ui';
@@ -24,6 +24,7 @@ function confirm(msg: string, yes: () => void) {
 
 export default function Paywall({ onClose }: { onClose: () => void }) {
   useBack(onClose);
+  const small = useWindowDimensions().height < 720; // "Not now" is below the fold there
   const [me, setMe] = useState(session());
   const [year, setYear] = useState(true);
   const [tier, setTier] = useState('pro');
@@ -45,6 +46,9 @@ export default function Paywall({ onClose }: { onClose: () => void }) {
   const buy = async () => { if (await run(() => purchase(plan), t('unavailable')) && !WEB) onClose(); };
   return (
     <ScrollView contentContainerStyle={{ padding: 24, paddingTop: 28, gap: 12 }}>
+      {small && <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t('close')} hitSlop={12} style={{ position: 'absolute', top: 8, right: 16, zIndex: 1 }}>
+        <Text style={{ color: C.dim, fontSize: 24 }}>✕</Text>
+      </Pressable>}
       <Text style={{ color: C.text, fontSize: 28, fontWeight: '800', textAlign: 'center' }}>{t('webTitle')}</Text>
       <Text style={{ color: C.dim, textAlign: 'center' }}>{t('webHd')}</Text>
       <View style={[s.row, { justifyContent: 'center', gap: 8 }]}>
