@@ -1,0 +1,37 @@
+name: qa-build
+# Test builds with mocked purchases and mocked HD server. Never shipped.
+on:
+  push:
+    branches: [qa]
+    paths: ['src/**', 'App.tsx', 'app.json', 'package-lock.json', 'assets/**', '.github/workflows/qa-build.yml']
+env: { EXPO_PUBLIC_QA: '1', EXPO_PUBLIC_API: 'http://localhost:8787/api' }
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17, cache: gradle }
+      - run: npm ci && npx expo prebuild -p android --no-install
+      - run: |
+          sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
+          cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon -q
+      - uses: actions/upload-artifact@v4
+        with: { name: qa-android, path: android/app/build/outputs/apk/release/app-release.apk, retention-days: 7 }
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26.*.app | sort -V | tail -1)" && xcodebuild -version
+      - run: npm ci && npx expo prebuild -p ios
+      - run: |
+          WS=$(ls -d ios/*.xcworkspace); xcodebuild -workspace "$WS" -scheme "$(basename "$WS" .xcworkspace)" -configuration Release -sdk iphonesimulator -derivedDataPath dd ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO -quiet
+          mkdir out && cp -R dd/Build/Products/Release-iphonesimulator/*.app out/ && tar -czf app.tgz -C out .
+      - uses: actions/upload-artifact@v4
+        with: { name: qa-ios, path: app.tgz, retention-days: 7 }

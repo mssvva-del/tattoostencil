@@ -126,7 +126,8 @@ export function mark(step: 'first_stencil' | 'exports' | 'paywall_seen' | 'trace
  *  counted by guidesdaily); null = no store (QA) -> basic stencil only. */
 export async function userId(): Promise<string | null> {
   if (WEB) return session()?.user ?? `web:${device()}`;
-  if (MOCK || !key) return null;
+  if (MOCK) return process.env.EXPO_PUBLIC_API ? 'qa' : null; // qa/mock.mjs plays the HD server
+  if (!key) return null;
   try { return await RC.getAppUserID(); } catch { return null; }
 }
 
