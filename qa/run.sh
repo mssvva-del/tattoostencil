@@ -6,6 +6,7 @@ APP=com.prisra.tattoostencil; BAD=0
 if [ $P = android ]; then
   adb root; sleep 3; adb wait-for-device; adb reverse tcp:8787 tcp:8787; adb install -r app.apk
   maestro test 00-media.yaml > out/media.txt 2>&1
+  adb push ../assets/hero_before.jpg /sdcard/Download/photo.jpg; adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/photo.jpg
   adb shell settings put global window_animation_scale 0; adb shell settings put global hide_error_dialogs 1 # the emulator's own launcher hangs
   adb shell 'input keyevent 4'; sleep 15; adb logcat -c
 else
