@@ -1,0 +1,13 @@
+appId: com.prisra.tattoostencil
+---
+# second entry: Home -> Trace with camera -> photo -> tracing opens by itself
+- runScript: { file: flows/srv.js, env: { TO: ok } }
+- launchApp: { clearState: true, permissions: { all: allow } }
+- runFlow: flows/unplans.yaml
+- scrollUntilVisible: { element: "Trace with camera", direction: DOWN, timeout: 10000 }
+- runFlow: { file: flows/pick.yaml, env: { BTN: "Trace with camera", N: "20" } }
+- extendedWaitUntil: { visible: "HD line art", timeout: 20000 }
+- tapOn: "Allow"
+- extendedWaitUntil: { visible: "Lock", timeout: 60000 }
+- runFlow: flows/tracing.yaml
+- takeScreenshot: 21-trace-from-home

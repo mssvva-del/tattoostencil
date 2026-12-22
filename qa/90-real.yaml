@@ -1,0 +1,29 @@
+appId: com.prisra.tattoostencil
+---
+# The binary that is in Google Play internal testing: real server, real HD (1 of 3 free)
+- launchApp: { clearState: true, permissions: { all: unset } }
+- extendedWaitUntil: { visible: "Choose your plan", timeout: 60000 }
+- takeScreenshot: R1-plans
+- back
+- runFlow: { file: flows/pick.yaml, env: { BTN: "Choose photo", N: "R2" } }
+- extendedWaitUntil: { visible: "HD line art", timeout: 20000 }
+- tapOn: "Allow"
+- extendedWaitUntil: { visible: "Making your stencil…", timeout: 10000 }
+- extendedWaitUntil: { notVisible: "Making your stencil…", timeout: 120000 }
+- takeScreenshot: R3-outline
+- assertVisible: ".*New HD version"
+- tapOn: "Shading"
+- runFlow: flows/ready.yaml
+- takeScreenshot: R4-shading
+- scrollUntilVisible: { element: "Trace with camera", direction: DOWN, timeout: 10000 }
+- tapOn: "Trace with camera"
+- tapOn: "While using the app|Allow only while using the app"
+- runFlow: flows/tracing.yaml
+- tapOn: ".*Back"
+- tapOn: "Export PDF"
+- runFlow: { file: flows/unshare.yaml, env: { N: "R5" } }
+- extendedWaitUntil: { visible: "Choose your plan", timeout: 20000 }
+- back
+- back
+- extendedWaitUntil: { visible: "Choose photo", timeout: 8000 }
+- takeScreenshot: R6-home

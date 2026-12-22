@@ -1,0 +1,15 @@
+appId: com.prisra.tattoostencil
+---
+- extendedWaitUntil: { visible: "Lock", timeout: 10000 }
+- takeScreenshot: 13-trace
+- swipe: { start: "50%,40%", end: "70%,60%", duration: 700 }
+- takeScreenshot: 14-trace-moved
+- tapOn: "Lock"
+- swipe: { start: "50%,40%", end: "20%,20%", duration: 700 }
+- takeScreenshot: 15-trace-locked
+- assertNotVisible: "Reset"
+- runFlow: { when: { platform: Android }, commands: [ back ] }
+- runFlow: { when: { visible: "Unlock" }, commands: [ { tapOn: "Unlock" } ] }
+- assertVisible: "Reset"
+- tapOn: "Reset"
+- takeScreenshot: 16-trace-reset

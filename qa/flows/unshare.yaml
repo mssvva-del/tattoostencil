@@ -1,0 +1,10 @@
+appId: com.prisra.tattoostencil
+---
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: ${N}-share
+- runFlow: { when: { platform: Android }, commands: [ back ] }
+- runFlow:
+    when: { platform: iOS }
+    commands:
+      - tapOn: { text: "Close", optional: true }
+      - runFlow: { when: { visible: "Save to Files" }, commands: [ { swipe: { start: "50%,45%", end: "50%,98%" } } ] }

@@ -1,0 +1,4 @@
+appId: com.prisra.tattoostencil
+---
+- waitForAnimationToEnd: { timeout: 1000 }
+- extendedWaitUntil: { notVisible: "Making your stencil…", timeout: 60000 }

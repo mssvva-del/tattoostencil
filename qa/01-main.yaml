@@ -1,0 +1,68 @@
+appId: com.prisra.tattoostencil
+---
+- runScript: { file: flows/srv.js, env: { TO: ok } }
+- launchApp: { clearState: true, permissions: { all: unset } }
+- extendedWaitUntil: { visible: "Choose your plan", timeout: 60000 }
+- takeScreenshot: 01-plans
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - back
+      - extendedWaitUntil: { notVisible: "Choose your plan", timeout: 5000 }
+- runFlow: { when: { platform: iOS }, file: flows/unplans.yaml }
+- takeScreenshot: 02-home
+- runFlow: { file: flows/pick.yaml, env: { BTN: "Choose photo", N: "03" } }
+- extendedWaitUntil: { visible: "HD line art", timeout: 20000 }
+- takeScreenshot: 04-consent
+- tapOn: "Allow"
+- runFlow: flows/ready.yaml
+- extendedWaitUntil: { visible: ".*New HD version", timeout: 10000 }
+- takeScreenshot: 05-outline
+- assertNotVisible: "Detail"
+- tapOn: "Shading"
+- runFlow: flows/ready.yaml
+- assertVisible: "Detail"
+- takeScreenshot: 06-shading
+- tapOn: "Bold"
+- runFlow: flows/ready.yaml
+- takeScreenshot: 07-bold
+- assertNotVisible: "Detail"
+- tapOn: "Outline"
+- runFlow: flows/ready.yaml
+- scrollUntilVisible: { element: "Eraser", direction: DOWN, timeout: 10000 }
+- tapOn: "Eraser"
+- swipe: { start: "40%,20%", end: "60%,40%", duration: 800 }
+- takeScreenshot: 08-erased
+- scrollUntilVisible: { element: "Undo", direction: DOWN, timeout: 10000 }
+- tapOn: "Undo"
+- assertNotVisible: "Undo"
+- tapOn: "View"
+- scrollUntilVisible: { element: "Trace with camera", direction: DOWN, timeout: 10000 }
+- takeScreenshot: 09-panel-bottom
+- tapOn: "Trace with camera"
+- waitForAnimationToEnd: { timeout: 8000 }
+- takeScreenshot: 10-camera-question
+- tapOn: { text: "Don.t allow", optional: true }
+- takeScreenshot: 11-camera-denied
+- assertVisible: "Tracing needs the camera.*"
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - tapOn: "Allow"
+      - tapOn: "While using the app|Allow only while using the app"
+- runFlow: { when: { platform: iOS }, commands: [ { assertVisible: "Open settings" } ] }
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: 12-after-permission
+- runFlow: { when: { platform: Android }, file: flows/tracing.yaml }
+- tapOn: ".*Back"
+- assertVisible: "Export PDF"
+- tapOn: "Export PDF"
+- runFlow: { file: flows/unshare.yaml, env: { N: "17" } }
+- extendedWaitUntil: { visible: "Choose your plan", timeout: 20000 }
+- takeScreenshot: 18-plans-after-export
+- runFlow: flows/unplans.yaml
+- assertVisible: "2 free exports left"
+- tapOn: { text: ".*Back", index: 0 }
+- extendedWaitUntil: { visible: "Choose photo", timeout: 8000 }
+- scrollUntilVisible: { element: "My stencils", direction: DOWN, timeout: 10000 }
+- takeScreenshot: 19-home-recent

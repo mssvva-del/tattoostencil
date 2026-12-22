@@ -1,0 +1,6 @@
+appId: com.prisra.tattoostencil
+---
+- extendedWaitUntil: { visible: "Choose your plan", timeout: 20000 }
+- scrollUntilVisible: { element: "Not now", direction: DOWN, timeout: 15000 }
+- tapOn: "Not now"
+- extendedWaitUntil: { notVisible: "Choose your plan", timeout: 5000 }

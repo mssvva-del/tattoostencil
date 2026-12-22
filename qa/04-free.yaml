@@ -1,0 +1,29 @@
+appId: com.prisra.tattoostencil
+---
+# "Basic only", 3 free exports, then plans; server down -> clear message
+- runScript: { file: flows/srv.js, env: { TO: ok } }
+- launchApp: { clearState: true, permissions: { all: allow } }
+- runFlow: flows/unplans.yaml
+- runFlow: { file: flows/pick.yaml, env: { BTN: "Choose photo", N: "40" } }
+- extendedWaitUntil: { visible: "HD line art", timeout: 20000 }
+- tapOn: "Basic only"
+- runFlow: flows/ready.yaml
+- takeScreenshot: 41-basic
+- repeat:
+    times: 3
+    commands:
+      - scrollUntilVisible: { element: "Export PNG", direction: DOWN, timeout: 10000 }
+      - tapOn: "Export PNG"
+      - runFlow: { file: flows/unshare.yaml, env: { N: "42" } }
+      - runFlow: { when: { visible: "Choose your plan" }, file: flows/unplans.yaml }
+- assertVisible: "0 free exports left"
+- tapOn: "Export PNG"
+- extendedWaitUntil: { visible: "Choose your plan", timeout: 10000 }
+- takeScreenshot: 43-plans-4th-export
+- runFlow: flows/unplans.yaml
+- runScript: { file: flows/srv.js, env: { TO: down } }
+- scrollUntilVisible: { element: "Bold", direction: UP, timeout: 10000 }
+- tapOn: "Bold"
+- extendedWaitUntil: { visible: "Could not process the image.*", timeout: 20000 }
+- takeScreenshot: 44-server-down
+- runScript: { file: flows/srv.js, env: { TO: ok } }
