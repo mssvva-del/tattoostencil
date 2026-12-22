@@ -1,0 +1,3 @@
+appId: com.prisra.tattoostencil
+---
+- addMedia: ["../assets/hero_before.jpg"]

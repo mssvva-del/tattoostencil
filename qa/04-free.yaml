@@ -12,7 +12,7 @@ appId: com.prisra.tattoostencil
 - repeat:
     times: 3
     commands:
-      - scrollUntilVisible: { element: "Export PNG", direction: DOWN, timeout: 10000 }
+      - runFlow: { file: flows/panel.yaml, env: { EL: "Export PNG" } }
       - tapOn: "Export PNG"
       - runFlow: { file: flows/unshare.yaml, env: { N: "42" } }
       - runFlow: { when: { visible: "Choose your plan" }, file: flows/unplans.yaml }
@@ -22,7 +22,7 @@ appId: com.prisra.tattoostencil
 - takeScreenshot: 43-plans-4th-export
 - runFlow: flows/unplans.yaml
 - runScript: { file: flows/srv.js, env: { TO: down } }
-- scrollUntilVisible: { element: "Bold", direction: UP, timeout: 10000 }
+- runFlow: flows/panelup.yaml
 - tapOn: "Bold"
 - extendedWaitUntil: { visible: "Could not process the image.*", timeout: 20000 }
 - takeScreenshot: 44-server-down

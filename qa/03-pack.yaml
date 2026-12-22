@@ -15,8 +15,8 @@ appId: com.prisra.tattoostencil
 - assertVisible: "Get more HD"
 - runScript: { file: flows/srv.js, env: { TO: ok } }
 - tapOn: "Get more HD"
-- scrollUntilVisible: { element: ".20 HD, never expire", direction: DOWN, timeout: 10000 }
-- tapOn: ".20 HD, never expire"
+- scrollUntilVisible: { element: ".20 HD, never expire.*", direction: DOWN, timeout: 10000 }
+- tapOn: ".20 HD, never expire.*"
 - scrollUntilVisible: { element: "Continue", direction: DOWN, timeout: 10000 }
 - takeScreenshot: 33-pack-chosen
 - tapOn: "Continue"
@@ -29,7 +29,7 @@ appId: com.prisra.tattoostencil
 - repeat:
     times: 4
     commands:
-      - scrollUntilVisible: { element: "Export PNG", direction: DOWN, timeout: 10000 }
+      - runFlow: { file: flows/panel.yaml, env: { EL: "Export PNG" } }
       - tapOn: "Export PNG"
       - runFlow: { file: flows/unshare.yaml, env: { N: "35" } }
       - runFlow: flows/ready.yaml

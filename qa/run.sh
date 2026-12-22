@@ -5,8 +5,7 @@ node mock.mjs > out/server.log 2>&1 & MOCK=$!
 APP=com.prisra.tattoostencil; BAD=0
 if [ $P = android ]; then
   adb root; sleep 3; adb wait-for-device; adb reverse tcp:8787 tcp:8787; adb install -r app.apk
-  adb push ../assets/hero_before.jpg /sdcard/Pictures/photo.jpg
-  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/photo.jpg
+  maestro test 00-media.yaml > out/media.txt 2>&1
   adb shell settings put global window_animation_scale 0; adb shell settings put global hide_error_dialogs 1 # the emulator's own launcher hangs
   adb shell 'input keyevent 4'; sleep 15; adb logcat -c
 else
@@ -24,4 +23,12 @@ if [ $P = android ]; then
 else
   cp ~/Library/Logs/DiagnosticReports/*Tattoo* out/ 2>/dev/null
 fi
+pip3 install -q --break-system-packages pillow >/dev/null 2>&1; python3 - <<'P'
+import glob, os
+from PIL import Image
+for f in glob.glob('out/**/*.png', recursive=True):
+    if 'files/' in f: continue
+    i = Image.open(f).convert('RGB'); i.thumbnail((1000, 1000)); i.save(f[:-3] + 'jpg', quality=80); os.remove(f)
+P
+find out -name '*.json' -delete; find out -name maestro.log -delete
 kill $MOCK; echo; cat out/result.txt; ! grep -q FAIL out/result.txt

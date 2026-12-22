@@ -24,7 +24,7 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: "Mis plantillas", index: 1 }
 - extendedWaitUntil: { notVisible: "Creando tu plantilla…", timeout: 30000 }
 - takeScreenshot: L-es-4-editor
-- scrollUntilVisible: { element: "Calcar con la cámara", direction: DOWN, timeout: 8000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Calcar con la cámara" } }
 - takeScreenshot: L-es-5-editor-bottom
 - tapOn: "Calcar con la cámara"
 - waitForAnimationToEnd: { timeout: 5000 }
@@ -48,7 +48,7 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: "Meus estênceis", index: 1 }
 - extendedWaitUntil: { notVisible: "Criando seu estêncil…", timeout: 30000 }
 - takeScreenshot: L-pt-4-editor
-- scrollUntilVisible: { element: "Traçar com a câmera", direction: DOWN, timeout: 8000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Traçar com a câmera" } }
 - takeScreenshot: L-pt-5-editor-bottom
 - tapOn: "Traçar com a câmera"
 - waitForAnimationToEnd: { timeout: 5000 }
@@ -72,7 +72,7 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: "Meine Stencils", index: 1 }
 - extendedWaitUntil: { notVisible: "Dein Stencil wird erstellt…", timeout: 30000 }
 - takeScreenshot: L-de-4-editor
-- scrollUntilVisible: { element: "Mit Kamera abpausen", direction: DOWN, timeout: 8000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Mit Kamera abpausen" } }
 - takeScreenshot: L-de-5-editor-bottom
 - tapOn: "Mit Kamera abpausen"
 - waitForAnimationToEnd: { timeout: 5000 }
@@ -96,7 +96,7 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: "Mes stencils", index: 1 }
 - extendedWaitUntil: { notVisible: "Création de ton stencil…", timeout: 30000 }
 - takeScreenshot: L-fr-4-editor
-- scrollUntilVisible: { element: "Décalquer avec la caméra", direction: DOWN, timeout: 8000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Décalquer avec la caméra" } }
 - takeScreenshot: L-fr-5-editor-bottom
 - tapOn: "Décalquer avec la caméra"
 - waitForAnimationToEnd: { timeout: 5000 }
@@ -120,7 +120,7 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: "I miei stencil", index: 1 }
 - extendedWaitUntil: { notVisible: "Creo il tuo stencil…", timeout: 30000 }
 - takeScreenshot: L-it-4-editor
-- scrollUntilVisible: { element: "Ricalca con la fotocamera", direction: DOWN, timeout: 8000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Ricalca con la fotocamera" } }
 - takeScreenshot: L-it-5-editor-bottom
 - tapOn: "Ricalca con la fotocamera"
 - waitForAnimationToEnd: { timeout: 5000 }
@@ -144,7 +144,7 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: "Moje szablony", index: 1 }
 - extendedWaitUntil: { notVisible: "Tworzę stencil…", timeout: 30000 }
 - takeScreenshot: L-pl-4-editor
-- scrollUntilVisible: { element: "Odrysuj z kamerą", direction: DOWN, timeout: 8000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Odrysuj z kamerą" } }
 - takeScreenshot: L-pl-5-editor-bottom
 - tapOn: "Odrysuj z kamerą"
 - waitForAnimationToEnd: { timeout: 5000 }
@@ -168,7 +168,7 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: "Mijn stencils", index: 1 }
 - extendedWaitUntil: { notVisible: "Je stencil wordt gemaakt…", timeout: 30000 }
 - takeScreenshot: L-nl-4-editor
-- scrollUntilVisible: { element: "Overtrekken met camera", direction: DOWN, timeout: 8000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Overtrekken met camera" } }
 - takeScreenshot: L-nl-5-editor-bottom
 - tapOn: "Overtrekken met camera"
 - waitForAnimationToEnd: { timeout: 5000 }
@@ -192,7 +192,7 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: "Şablonlarım", index: 1 }
 - extendedWaitUntil: { notVisible: "Şablonun hazırlanıyor…", timeout: 30000 }
 - takeScreenshot: L-tr-4-editor
-- scrollUntilVisible: { element: "Kamerayla çiz", direction: DOWN, timeout: 8000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Kamerayla çiz" } }
 - takeScreenshot: L-tr-5-editor-bottom
 - tapOn: "Kamerayla çiz"
 - waitForAnimationToEnd: { timeout: 5000 }
@@ -216,7 +216,7 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: "マイステンシル", index: 1 }
 - extendedWaitUntil: { notVisible: "ステンシルを作成中…", timeout: 30000 }
 - takeScreenshot: L-ja-4-editor
-- scrollUntilVisible: { element: "カメラでなぞり描き", direction: DOWN, timeout: 8000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "カメラでなぞり描き" } }
 - takeScreenshot: L-ja-5-editor-bottom
 - tapOn: "カメラでなぞり描き"
 - waitForAnimationToEnd: { timeout: 5000 }

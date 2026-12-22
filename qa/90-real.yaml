@@ -15,7 +15,7 @@ appId: com.prisra.tattoostencil
 - tapOn: "Shading"
 - runFlow: flows/ready.yaml
 - takeScreenshot: R4-shading
-- scrollUntilVisible: { element: "Trace with camera", direction: DOWN, timeout: 10000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Trace with camera" } }
 - tapOn: "Trace with camera"
 - tapOn: "While using the app|Allow only while using the app"
 - runFlow: flows/tracing.yaml

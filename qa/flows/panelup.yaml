@@ -1,0 +1,7 @@
+appId: com.prisra.tattoostencil
+---
+- repeat:
+    times: 5
+    while: { notVisible: "Outline" }
+    commands:
+      - swipe: { start: "2%,68%", end: "2%,92%", duration: 500 }

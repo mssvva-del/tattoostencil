@@ -29,15 +29,15 @@ appId: com.prisra.tattoostencil
 - assertNotVisible: "Detail"
 - tapOn: "Outline"
 - runFlow: flows/ready.yaml
-- scrollUntilVisible: { element: "Eraser", direction: DOWN, timeout: 10000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Eraser" } }
 - tapOn: "Eraser"
 - swipe: { start: "40%,20%", end: "60%,40%", duration: 800 }
 - takeScreenshot: 08-erased
-- scrollUntilVisible: { element: "Undo", direction: DOWN, timeout: 10000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Undo" } }
 - tapOn: "Undo"
 - assertNotVisible: "Undo"
 - tapOn: "View"
-- scrollUntilVisible: { element: "Trace with camera", direction: DOWN, timeout: 10000 }
+- runFlow: { file: flows/panel.yaml, env: { EL: "Trace with camera" } }
 - takeScreenshot: 09-panel-bottom
 - tapOn: "Trace with camera"
 - waitForAnimationToEnd: { timeout: 8000 }
