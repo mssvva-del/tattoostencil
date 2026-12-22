@@ -42,14 +42,14 @@ appId: com.prisra.tattoostencil
 - tapOn: "Trace with camera"
 - waitForAnimationToEnd: { timeout: 8000 }
 - takeScreenshot: 10-camera-question
-- tapOn: { text: "Don.t allow", optional: true }
+- tapOn: { text: "Don.t allow|Deny", optional: true }
 - takeScreenshot: 11-camera-denied
 - assertVisible: "Tracing needs the camera.*"
 - runFlow:
     when: { platform: Android }
     commands:
       - tapOn: "Allow"
-      - tapOn: "While using the app|Allow only while using the app"
+      - tapOn: "While using the app|Allow only while using the app|Allow"
 - runFlow: { when: { platform: iOS }, commands: [ { assertVisible: "Open settings" } ] }
 - waitForAnimationToEnd: { timeout: 5000 }
 - takeScreenshot: 12-after-permission

@@ -17,7 +17,7 @@ appId: com.prisra.tattoostencil
 - takeScreenshot: R4-shading
 - runFlow: { file: flows/panel.yaml, env: { EL: "Trace with camera" } }
 - tapOn: "Trace with camera"
-- tapOn: "While using the app|Allow only while using the app"
+- tapOn: "While using the app|Allow only while using the app|Allow"
 - runFlow: flows/tracing.yaml
 - tapOn: ".*Back"
 - tapOn: "Export PDF"
