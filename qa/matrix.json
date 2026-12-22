@@ -1,0 +1,52 @@
+{
+ "android": [
+  {
+   "name": "main",
+   "api": 35,
+   "profile": "pixel_7",
+   "flows": "01-main.yaml 02-trace-home.yaml"
+  },
+  {
+   "name": "pay",
+   "api": 35,
+   "profile": "pixel_7",
+   "flows": "03-pack.yaml 04-free.yaml"
+  },
+  {
+   "name": "langs",
+   "api": 34,
+   "profile": "pixel_7",
+   "flows": "05-langs.yaml"
+  },
+  {
+   "name": "small-old",
+   "api": 29,
+   "profile": "Nexus 4",
+   "flows": "01-main.yaml 02-trace-home.yaml"
+  },
+  {
+   "name": "real",
+   "api": 35,
+   "profile": "pixel_7",
+   "flows": "90-real.yaml",
+   "real": "1"
+  }
+ ],
+ "ios": [
+  {
+   "name": "main",
+   "device": "iPhone 1[67] Pro",
+   "flows": "01-main.yaml 02-trace-home.yaml"
+  },
+  {
+   "name": "pay",
+   "device": "iPhone 1[67] Pro",
+   "flows": "03-pack.yaml 04-free.yaml"
+  },
+  {
+   "name": "small",
+   "device": "iPhone SE .3rd generation.",
+   "flows": "01-main.yaml 05-langs.yaml"
+  }
+ ]
+}

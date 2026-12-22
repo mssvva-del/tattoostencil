@@ -4,18 +4,23 @@ on:
 permissions: { contents: read, actions: read }
 env: { GH_TOKEN: '${{ github.token }}' }
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { android: '${{ steps.p.outputs.android }}', ios: '${{ steps.p.outputs.ios }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          for k in android ios; do echo "$k=$(jq -c --arg o "$(cat qa/only.txt)" ".$k|map(select((\"$k-\"+.name) as \$n|\$o|split(\" \")|index(\$n)))" qa/matrix.json)" >> $GITHUB_OUTPUT; done; cat $GITHUB_OUTPUT
   android:
+    needs: plan
+    if: needs.plan.outputs.android != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: main, api: 35, profile: pixel_7, flows: '01-main.yaml 02-trace-home.yaml' }
-          - { name: pay, api: 35, profile: pixel_7, flows: '03-pack.yaml 04-free.yaml' }
-          - { name: langs, api: 34, profile: pixel_7, flows: '05-langs.yaml' }
-          - { name: small-old, api: 29, profile: Nexus 4, flows: '01-main.yaml 02-trace-home.yaml' }
-          - { name: real, api: 35, profile: pixel_7, flows: '90-real.yaml', real: 1 }
+        include: ${{ fromJSON(needs.plan.outputs.android) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,7 +33,8 @@ jobs:
           if [ -n "${{ matrix.real }}" ]; then
             gh run download $REAL_RUN -n tattoostencil-aab
             curl -sSLfo bt.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
-            java -jar bt.jar build-apks --bundle tattoostencil.aab --output a.apks --mode universal && unzip -p a.apks universal.apk > qa/app.apk
+            keytool -genkeypair -keystore k.jks -storepass qaqaqa -alias qa -keyalg RSA -dname CN=qa -validity 30
+            java -jar bt.jar build-apks --bundle tattoostencil.aab --output a.apks --mode universal --ks k.jks --ks-pass pass:qaqaqa --ks-key-alias qa && unzip -p a.apks universal.apk > qa/app.apk
           else for i in $(seq 40); do gh run download $QA_RUN -n qa-android && break; sleep 30; done && mv app-release.apk qa/app.apk; fi
       - run: curl -Ls https://get.maestro.mobile.dev | bash
       - run: |
@@ -48,15 +54,14 @@ jobs:
         if: always()
         with: { name: 'out-android-${{ matrix.name }}', path: qa/out, retention-days: 7 }
   ios:
+    needs: plan
+    if: needs.plan.outputs.ios != '[]'
     runs-on: macos-26
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: main, device: 'iPhone 1[67] Pro', flows: '01-main.yaml 02-trace-home.yaml' }
-          - { name: pay, device: 'iPhone 1[67] Pro', flows: '03-pack.yaml 04-free.yaml' }
-          - { name: small, device: 'iPhone SE .3rd generation.', flows: '01-main.yaml 05-langs.yaml' }
+        include: ${{ fromJSON(needs.plan.outputs.ios) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
