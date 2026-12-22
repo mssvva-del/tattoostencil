@@ -16,6 +16,7 @@ export default function App() {
   const state = useSyncExternalStore(subscribe, get, get);
   const [src, setSrc] = useState<Source | null>(null);
   const [init, setInit] = useState<Recent | undefined>();
+  const [trace, setTrace] = useState(false); // the picked picture goes straight to tracing
   const [paywall, setPaywall] = useState(false);
   const [menu, setMenu] = useState(false);
   useEffect(() => {
@@ -26,14 +27,14 @@ export default function App() {
     });
   }, []);
 
-  async function pick(camera: boolean) {
+  async function pick(camera: boolean, toTrace = false) {
     try {
       const s = await pickImage(camera);
-      if (s) { setInit(undefined); setSrc(s); } else if (camera && Platform.OS !== 'web') Alert.alert(t('noCamera'));
+      if (s) { setInit(undefined); setTrace(toTrace); setSrc(s); } else if (camera && Platform.OS !== 'web') Alert.alert(t('noCamera'));
     } catch { Alert.alert(t('error')); }
   }
   async function open(r: Recent) {
-    try { setMenu(false); setInit(r); setSrc({ id: r.id, uri: r.uri, w: r.w, h: r.h, b64: await reopen(r.art ?? r.uri), hd: !!r.art }); } catch { Alert.alert(t('error')); }
+    try { setMenu(false); setTrace(false); setInit(r); setSrc({ id: r.id, uri: r.uri, w: r.w, h: r.h, b64: await reopen(r.art ?? r.uri), hd: !!r.art, photo: r.art ? await reopen(r.uri) : undefined }); } catch { Alert.alert(t('error')); }
   }
 
   return (
@@ -41,9 +42,9 @@ export default function App() {
       <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
         <StatusBar style="light" />
         <View style={{ flex: 1, width: '100%', maxWidth: 720, alignSelf: 'center' }}>
-          {src ? <Editor key={src.id} src={src} init={init} onBack={() => setSrc(null)} onPaywall={() => { mark('paywall_seen'); setPaywall(true); }} />
+          {src ? <Editor key={src.id} src={src} init={init} trace={trace} onBack={() => setSrc(null)} onPaywall={() => { mark('paywall_seen'); setPaywall(true); }} />
             : menu ? <Menu recent={state.recent} onOpen={open} onPlans={() => setPaywall(true)} onClose={() => setMenu(false)} />
-              : <Home recent={Platform.OS === 'web' ? [] : state.recent} onPick={pick} onOpen={open} onMenu={() => setMenu(true)} />}
+              : <Home recent={Platform.OS === 'web' ? [] : state.recent} onPick={pick} onTrace={() => pick(false, true)} onOpen={open} onMenu={() => setMenu(true)} />}
           {/* over the editor, not instead of it: closing must not re-run the HD redraw */}
           {paywall && <View style={[StyleSheet.absoluteFill, { backgroundColor: C.bg }]}><Paywall onClose={() => setPaywall(false)} /></View>}
         </View>

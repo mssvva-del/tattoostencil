@@ -34,7 +34,7 @@ function Hero() {
   );
 }
 
-export default function Home({ recent, onPick, onOpen, onMenu }: { recent: Recent[]; onPick: (camera: boolean) => void; onOpen: (r: Recent) => void; onMenu: () => void }) {
+export default function Home({ recent, onPick, onTrace, onOpen, onMenu }: { recent: Recent[]; onPick: (camera: boolean) => void; onTrace: () => void; onOpen: (r: Recent) => void; onMenu: () => void }) {
   return (
     <View style={{ flex: 1 }}>
       <Image source={PATTERN} resizeMode="repeat" style={[StyleSheet.absoluteFill, { opacity: 0.07, width: '100%', height: '100%' }]} />
@@ -53,6 +53,7 @@ export default function Home({ recent, onPick, onOpen, onMenu }: { recent: Recen
           <Btn primary label={t('pick')} onPress={() => onPick(false)} />
         </View>
         {Platform.OS !== 'web' && <View style={[s.row, { marginTop: 10 }]}><Btn label={t('camera')} onPress={() => onPick(true)} /></View>}
+        <View style={[s.row, { marginTop: 10 }]}><Btn label={t('trace')} onPress={onTrace} /></View>
 
         <View style={{ marginTop: 22, gap: 12 }}>
           {(['f1', 'f2', 'f3'] as const).map((k, i) => (

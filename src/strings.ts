@@ -1,5 +1,6 @@
 // UI strings, 10 store languages. English is the fallback for any missing key.
 const en = {
+  trace: "Trace with camera", traceHint: "Stand the phone over the paper. Move, pinch and turn the stencil, then lock it.", lock: "Lock", unlock: "Unlock", opacity: "Opacity", reset: "Reset", traceCam: "Tracing needs the camera. Allow camera access and open it again.", openSettings: "Open settings",
   trialBadge: "7 days free", trialBtn: "Start 7-day free trial", trialTerms: "7 days free, then {p} a year. Cancel before the trial ends and you pay nothing.",
   menu: "Menu", myWorks: "My stencils", noWorks: "Your stencils will appear here.", plans: "Plans & HD", language: "Language", langAuto: "Phone language", rate: "Rate the app", support: "Help & feedback", newHd: "↻ New HD version", newHdAsk: "Draw a new HD version? It uses 1 HD.", getHd: "Get more HD", yes: "Draw",
   perMonth: "/ month", perYear: "/ year", signInHave: "Bought a plan on the website? Sign in with email", deleteAccount: "Delete account", deleteAsk: "Delete your account and its HD balance? Cancel store subscriptions in App Store or Google Play settings.",
@@ -53,6 +54,7 @@ export type Key = keyof typeof en;
 type Table = Partial<Record<Key, string>>;
 
 const es: Table = {
+  trace: "Calcar con la cámara", traceHint: "Coloca el teléfono sobre el papel. Mueve, amplía y gira la plantilla y luego fíjala.", lock: "Fijar", unlock: "Soltar", opacity: "Opacidad", reset: "Restablecer", traceCam: "Para calcar se necesita la cámara. Permite el acceso y vuelve a abrirlo.", openSettings: "Abrir ajustes",
   trialBadge: "7 días gratis", trialBtn: "Probar 7 días gratis", trialTerms: "7 días gratis, luego {p} al año. Cancela antes de que termine la prueba y no pagas nada.",
   menu: "Menú", myWorks: "Mis plantillas", noWorks: "Tus plantillas aparecerán aquí.", plans: "Planes y HD", language: "Idioma", langAuto: "Idioma del teléfono", rate: "Valorar la app", support: "Ayuda y comentarios", newHd: "↻ Nueva versión HD", newHdAsk: "¿Dibujar una nueva versión HD? Usa 1 HD.", getHd: "Más HD", yes: "Dibujar",
   perMonth: "/ mes", perYear: "/ año", signInHave: "¿Compraste un plan en la web? Inicia sesión con tu email", deleteAccount: "Eliminar cuenta", deleteAsk: "¿Eliminar tu cuenta y su saldo HD? Las suscripciones de la tienda se cancelan en los ajustes de App Store o Google Play.",
@@ -77,6 +79,7 @@ const es: Table = {
   noCamera: 'Se necesita acceso a la cámara para hacer la foto.', back: 'Atrás', fitted: 'Reducido a {w} cm para caber en la página',
 };
 const pt: Table = {
+  trace: "Traçar com a câmera", traceHint: "Apoie o celular sobre o papel. Mova, amplie e gire o estêncil e depois trave.", lock: "Travar", unlock: "Destravar", opacity: "Opacidade", reset: "Redefinir", traceCam: "Para traçar é preciso a câmera. Permita o acesso e abra de novo.", openSettings: "Abrir ajustes",
   trialBadge: "7 dias grátis", trialBtn: "Testar 7 dias grátis", trialTerms: "7 dias grátis, depois {p} por ano. Cancele antes do fim do teste e não paga nada.",
   menu: "Menu", myWorks: "Meus estênceis", noWorks: "Seus estênceis aparecerão aqui.", plans: "Planos e HD", language: "Idioma", langAuto: "Idioma do telefone", rate: "Avaliar o app", support: "Ajuda e sugestões", newHd: "↻ Nova versão HD", newHdAsk: "Desenhar uma nova versão HD? Usa 1 HD.", getHd: "Mais HD", yes: "Desenhar",
   perMonth: "/ mês", perYear: "/ ano", signInHave: "Comprou um plano no site? Entre com seu e-mail", deleteAccount: "Excluir conta", deleteAsk: "Excluir sua conta e o saldo de HD? Assinaturas da loja são canceladas nos ajustes da App Store ou do Google Play.",
@@ -101,6 +104,7 @@ const pt: Table = {
   noCamera: 'É preciso acesso à câmera para tirar a foto.', back: 'Voltar', fitted: 'Reduzido para {w} cm para caber na página',
 };
 const de: Table = {
+  trace: "Mit Kamera abpausen", traceHint: "Handy über das Papier stellen. Stencil verschieben, zoomen, drehen und dann fixieren.", lock: "Fixieren", unlock: "Lösen", opacity: "Deckkraft", reset: "Zurücksetzen", traceCam: "Zum Abpausen wird die Kamera benötigt. Erlaube den Zugriff und öffne es erneut.", openSettings: "Einstellungen öffnen",
   trialBadge: "7 Tage gratis", trialBtn: "7 Tage gratis testen", trialTerms: "7 Tage gratis, danach {p} pro Jahr. Vor Ende der Testphase kündigen und nichts zahlen.",
   menu: "Menü", myWorks: "Meine Stencils", noWorks: "Deine Stencils erscheinen hier.", plans: "Tarife & HD", language: "Sprache", langAuto: "Telefonsprache", rate: "App bewerten", support: "Hilfe & Feedback", newHd: "↻ Neue HD-Version", newHdAsk: "Neue HD-Version zeichnen? Kostet 1 HD.", getHd: "Mehr HD", yes: "Zeichnen",
   perMonth: "/ Monat", perYear: "/ Jahr", signInHave: "Plan auf der Website gekauft? Mit E-Mail anmelden", deleteAccount: "Konto löschen", deleteAsk: "Konto und HD-Guthaben löschen? Store-Abos kündigst du in den Einstellungen von App Store oder Google Play.",
@@ -125,6 +129,7 @@ const de: Table = {
   noCamera: 'Für ein Foto wird Kamerazugriff benötigt.', back: 'Zurück', fitted: 'Auf {w} cm verkleinert, damit es auf die Seite passt',
 };
 const fr: Table = {
+  trace: "Décalquer avec la caméra", traceHint: "Placez le téléphone au-dessus du papier. Déplacez, zoomez et tournez le stencil, puis verrouillez-le.", lock: "Verrouiller", unlock: "Déverrouiller", opacity: "Opacité", reset: "Réinitialiser", traceCam: "La caméra est nécessaire pour décalquer. Autorisez l’accès et rouvrez.", openSettings: "Ouvrir les réglages",
   trialBadge: "7 jours gratuits", trialBtn: "Essai gratuit de 7 jours", trialTerms: "7 jours gratuits, puis {p} par an. Annulez avant la fin de l'essai et vous ne payez rien.",
   menu: "Menu", myWorks: "Mes stencils", noWorks: "Vos stencils apparaîtront ici.", plans: "Offres et HD", language: "Langue", langAuto: "Langue du téléphone", rate: "Noter l'app", support: "Aide et avis", newHd: "↻ Nouvelle version HD", newHdAsk: "Dessiner une nouvelle version HD ? Utilise 1 HD.", getHd: "Plus de HD", yes: "Dessiner",
   perMonth: "/ mois", perYear: "/ an", signInHave: "Forfait acheté sur le site ? Connecte-toi avec ton e-mail", deleteAccount: "Supprimer le compte", deleteAsk: "Supprimer ton compte et ton solde HD ? Les abonnements de la boutique se résilient dans les réglages App Store ou Google Play.",
@@ -149,6 +154,7 @@ const fr: Table = {
   noCamera: "L'accès à l'appareil photo est nécessaire.", back: 'Retour', fitted: 'Réduit à {w} cm pour tenir sur la page',
 };
 const it: Table = {
+  trace: "Ricalca con la fotocamera", traceHint: "Metti il telefono sopra il foglio. Sposta, ingrandisci e ruota lo stencil, poi bloccalo.", lock: "Blocca", unlock: "Sblocca", opacity: "Opacità", reset: "Reimposta", traceCam: "Per ricalcare serve la fotocamera. Consenti l’accesso e riapri.", openSettings: "Apri impostazioni",
   trialBadge: "7 giorni gratis", trialBtn: "Prova 7 giorni gratis", trialTerms: "7 giorni gratis, poi {p} all'anno. Annulla prima della fine della prova e non paghi nulla.",
   menu: "Menu", myWorks: "I miei stencil", noWorks: "I tuoi stencil appariranno qui.", plans: "Piani e HD", language: "Lingua", langAuto: "Lingua del telefono", rate: "Valuta l'app", support: "Aiuto e feedback", newHd: "↻ Nuova versione HD", newHdAsk: "Disegnare una nuova versione HD? Usa 1 HD.", getHd: "Altri HD", yes: "Disegna",
   perMonth: "/ mese", perYear: "/ anno", signInHave: "Hai acquistato un piano sul sito? Accedi con l'email", deleteAccount: "Elimina account", deleteAsk: "Eliminare l'account e il saldo HD? Gli abbonamenti dello store si annullano nelle impostazioni di App Store o Google Play.",
@@ -173,6 +179,7 @@ const it: Table = {
   noCamera: "Serve l'accesso alla fotocamera per scattare la foto.", back: 'Indietro', fitted: 'Ridotto a {w} cm per stare nella pagina',
 };
 const pl: Table = {
+  trace: "Odrysuj z kamerą", traceHint: "Ustaw telefon nad kartką. Przesuń, powiększ i obróć szablon, a potem go zablokuj.", lock: "Zablokuj", unlock: "Odblokuj", opacity: "Krycie", reset: "Resetuj", traceCam: "Do odrysowania potrzebny jest aparat. Zezwól na dostęp i otwórz ponownie.", openSettings: "Otwórz ustawienia",
   trialBadge: "7 dni za darmo", trialBtn: "Wypróbuj 7 dni za darmo", trialTerms: "7 dni za darmo, potem {p} rocznie. Anuluj przed końcem okresu próbnego i nic nie płacisz.",
   menu: "Menu", myWorks: "Moje szablony", noWorks: "Tu pojawią się Twoje szablony.", plans: "Plany i HD", language: "Język", langAuto: "Język telefonu", rate: "Oceń aplikację", support: "Pomoc i opinie", newHd: "↻ Nowa wersja HD", newHdAsk: "Narysować nową wersję HD? Zużywa 1 HD.", getHd: "Więcej HD", yes: "Rysuj",
   perMonth: "/ mies.", perYear: "/ rok", signInHave: "Kupiłeś plan na stronie? Zaloguj się e-mailem", deleteAccount: "Usuń konto", deleteAsk: "Usunąć konto i saldo HD? Subskrypcje ze sklepu anulujesz w ustawieniach App Store lub Google Play.",
@@ -197,6 +204,7 @@ const pl: Table = {
   noCamera: 'Potrzebny jest dostęp do aparatu.', back: 'Wstecz', fitted: 'Zmniejszono do {w} cm, by zmieścić się na stronie',
 };
 const nl: Table = {
+  trace: "Overtrekken met camera", traceHint: "Zet de telefoon boven het papier. Verplaats, zoom en draai de stencil en zet hem vast.", lock: "Vastzetten", unlock: "Losmaken", opacity: "Dekking", reset: "Herstellen", traceCam: "Voor overtrekken is de camera nodig. Geef toegang en open het opnieuw.", openSettings: "Instellingen openen",
   trialBadge: "7 dagen gratis", trialBtn: "Probeer 7 dagen gratis", trialTerms: "7 dagen gratis, daarna {p} per jaar. Zeg op voor het einde van de proef en je betaalt niets.",
   menu: "Menu", myWorks: "Mijn stencils", noWorks: "Je stencils verschijnen hier.", plans: "Abonnementen & HD", language: "Taal", langAuto: "Taal van telefoon", rate: "Beoordeel de app", support: "Hulp & feedback", newHd: "↻ Nieuwe HD-versie", newHdAsk: "Nieuwe HD-versie tekenen? Kost 1 HD.", getHd: "Meer HD", yes: "Tekenen",
   perMonth: "/ maand", perYear: "/ jaar", signInHave: "Abonnement op de website gekocht? Log in met je e-mail", deleteAccount: "Account verwijderen", deleteAsk: "Je account en HD-tegoed verwijderen? Store-abonnementen zeg je op in de instellingen van App Store of Google Play.",
@@ -221,6 +229,7 @@ const nl: Table = {
   noCamera: 'Cameratoegang is nodig om een foto te maken.', back: 'Terug', fitted: 'Verkleind tot {w} cm om op de pagina te passen',
 };
 const tr: Table = {
+  trace: "Kamerayla çiz", traceHint: "Telefonu kâğıdın üzerine yerleştir. Şablonu taşı, büyüt, döndür ve sonra kilitle.", lock: "Kilitle", unlock: "Kilidi aç", opacity: "Opaklık", reset: "Sıfırla", traceCam: "Çizim için kamera gerekli. Erişime izin ver ve yeniden aç.", openSettings: "Ayarları aç",
   trialBadge: "7 gün ücretsiz", trialBtn: "7 gün ücretsiz dene", trialTerms: "7 gün ücretsiz, sonra yılda {p}. Deneme bitmeden iptal edersen hiçbir şey ödemezsin.",
   menu: "Menü", myWorks: "Şablonlarım", noWorks: "Şablonların burada görünecek.", plans: "Planlar ve HD", language: "Dil", langAuto: "Telefon dili", rate: "Uygulamayı değerlendir", support: "Yardım ve geri bildirim", newHd: "↻ Yeni HD sürüm", newHdAsk: "Yeni bir HD sürüm çizilsin mi? 1 HD kullanır.", getHd: "Daha fazla HD", yes: "Çiz",
   perMonth: "/ ay", perYear: "/ yıl", signInHave: "Planı web sitesinden mi aldın? E-postanla giriş yap", deleteAccount: "Hesabı sil", deleteAsk: "Hesabın ve HD bakiyen silinsin mi? Mağaza aboneliklerini App Store veya Google Play ayarlarından iptal edersin.",
@@ -245,6 +254,7 @@ const tr: Table = {
   noCamera: 'Fotoğraf çekmek için kamera izni gerekli.', back: 'Geri', fitted: 'Sayfaya sığması için {w} cm’ye küçültüldü',
 };
 const ja: Table = {
+  trace: "カメラでなぞり描き", traceHint: "スマホを紙の上に固定し、ステンシルを移動・拡大・回転して位置を固定します。", lock: "固定", unlock: "固定解除", opacity: "不透明度", reset: "リセット", traceCam: "なぞり描きにはカメラが必要です。アクセスを許可して、もう一度開いてください。", openSettings: "設定を開く",
   trialBadge: "7日間無料", trialBtn: "7日間無料で試す", trialTerms: "7日間無料、その後は年額{p}。無料期間中に解約すれば料金はかかりません。",
   menu: "メニュー", myWorks: "マイステンシル", noWorks: "作成したステンシルがここに表示されます。", plans: "プランとHD", language: "言語", langAuto: "端末の言語", rate: "アプリを評価", support: "ヘルプとご意見", newHd: "↻ 新しいHD版", newHdAsk: "新しいHD版を描きますか？1 HDを使います。", getHd: "HDを追加", yes: "描く",
   perMonth: "/ 月", perYear: "/ 年", signInHave: "サイトでプランを購入済み？メールでログイン", deleteAccount: "アカウントを削除", deleteAsk: "アカウントとHD残高を削除しますか？ストアの定期購入はApp StoreまたはGoogle Playの設定で解約してください。",

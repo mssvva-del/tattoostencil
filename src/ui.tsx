@@ -1,6 +1,17 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { BackHandler, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-export const C = { bg: '#0E0E10', card: '#1A1A1F', line: '#2A2A31', text: '#F2F2F4', dim: '#9A9AA5', accent: '#8B6CFF', paper: '#FFFFFF' };
+export const C = { bg: '#0E0E10', card: '#1A1A1F', line: '#2A2A31', text: '#F2F2F4', dim: '#9A9AA5', accent: '#8B6CFF', paper: '#FFFFFF', trace: '#5B21FF' };
+
+/** Android system Back closes this screen instead of the whole app. The screen opened last gets it first. */
+export function useBack(close: () => void) {
+  const f = useRef(close); f.current = close;
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => { f.current(); return true; });
+    return () => sub.remove();
+  }, []);
+}
 
 export function Btn({ label, onPress, primary, disabled }: { label: string; onPress: () => void; primary?: boolean; disabled?: boolean }) {
   return (

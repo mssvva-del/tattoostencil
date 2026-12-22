@@ -2,7 +2,7 @@
   "expo": {
     "name": "TattooStencil",
     "slug": "tattoostencil",
-    "version": "1.3.3",
+    "version": "1.4.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -43,8 +43,17 @@
         "expo-image-picker",
         {
           "photosPermission": "TattooStencil opens the photo you choose to turn it into a stencil.",
-          "cameraPermission": "TattooStencil uses the camera to photograph your sketch and turn it into a stencil.",
+          "cameraPermission": "TattooStencil uses the camera to photograph your sketch and to show your stencil over the paper while you trace it.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "TattooStencil uses the camera to photograph your sketch and to show your stencil over the paper while you trace it.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
         }
       ],
       [

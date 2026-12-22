@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Alert, Linking, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { t } from './i18n';
 import { deleteAccount, hasTrial, price, purchase, restore, sendCode, session, signIn, signOut, type Plan } from './purchases';
-import { Btn, C, s } from './ui';
+import { Btn, C, s, useBack } from './ui';
 
 const SITE = 'https://guidesdaily.com/apps/tattoostencil';
 const WEB = Platform.OS === 'web';
@@ -23,6 +23,7 @@ function confirm(msg: string, yes: () => void) {
 }
 
 export default function Paywall({ onClose }: { onClose: () => void }) {
+  useBack(onClose);
   const [me, setMe] = useState(session());
   const [year, setYear] = useState(true);
   const [tier, setTier] = useState('pro');

@@ -4,7 +4,7 @@ import { Alert, Image, Linking, Platform, Pressable, ScrollView, Text, View } fr
 import { LANGS, lang, t } from './i18n';
 import { restore } from './purchases';
 import { get, set, type Recent } from './store';
-import { C, s } from './ui';
+import { C, s, useBack } from './ui';
 
 const SITE = 'https://guidesdaily.com/apps/tattoostencil';
 const REVIEW = Platform.OS === 'android' ? 'market://details?id=com.prisra.tattoostencil' : 'https://apps.apple.com/app/id6842594095?action=write-review';
@@ -20,6 +20,7 @@ function Row({ label, value, onPress }: { label: string; value?: string; onPress
 }
 
 export default function Menu({ recent, onOpen, onPlans, onClose }: { recent: Recent[]; onOpen: (r: Recent) => void; onPlans: () => void; onClose: () => void }) {
+  useBack(onClose);
   const [langs, setLangs] = useState(false);
   const cur = get().lang ? LANGS.find(([id]) => id === lang())?.[1] : t('langAuto');
   return (

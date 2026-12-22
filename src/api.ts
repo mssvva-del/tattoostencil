@@ -4,7 +4,8 @@ export const API = process.env.EXPO_PUBLIC_API ?? 'https://tattoostencil-api.ver
 export type Mode = 'outline' | 'shade' | 'bold';
 /** Eraser (e=1) or brush (e=0) stroke; w and p are fractions of the image width/height. */
 export interface Stroke { e: 0 | 1; w: number; p: number[] }
-export interface Params { mode: Mode; detail: number; thick: number }
+/** photo = original picture behind an HD line art: Shading takes the shadows from it. */
+export interface Params { mode: Mode; detail: number; thick: number; photo?: string }
 
 async function post(body: object): Promise<{ bytes: Uint8Array; widthCm?: number }> {
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -36,6 +37,12 @@ export async function redraw(image: string, user: string | null): Promise<{ b64?
     if (!r.ok) return {};
     return { b64: toBase64(new Uint8Array(await r.arrayBuffer())) };
   } catch { return {}; }
+}
+
+/** Stencil with transparent paper for the tracing layer. Returns a PNG data URI. */
+export async function traceLayer(image: string, p: Params, strokes: Stroke[]): Promise<string> {
+  const { bytes } = await post({ image, ...p, strokes, out: 'clear' });
+  return `data:image/png;base64,${toBase64(bytes)}`;
 }
 
 export function exportFile(image: string, p: Params, strokes: Stroke[], out: 'png' | 'pdf', widthCm: number, paper: 'a4' | 'letter', mirror: boolean) {

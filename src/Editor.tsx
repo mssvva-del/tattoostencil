@@ -2,14 +2,15 @@ import Slider from '@react-native-community/slider';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Image, PanResponder, Platform, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 import Svg, { Polyline } from 'react-native-svg';
-import { exportFile, preview, redraw, type Mode, type Params, type Stroke } from './api';
+import { exportFile, preview, redraw, traceLayer, type Mode, type Params, type Stroke } from './api';
 import * as StoreReview from 'expo-store-review';
 import { deliver, saveArt, type Source } from './files';
 import { mark, userId } from './purchases';
 import { ShareCard, shareCard, type CardRef } from './ShareCard';
 import { t, usesLetter } from './i18n';
-import { canExport, freeLeft, get, remember, set } from './store';
-import { Btn, C, s, Seg } from './ui';
+import { canExport, freeLeft, get, isPaid, remember, set } from './store';
+import Trace from './Trace';
+import { Btn, C, s, Seg, useBack } from './ui';
 
 type Tool = 'view' | 'erase' | 'brush';
 
@@ -24,8 +25,8 @@ function consent(): Promise<boolean> {
   ], { cancelable: false }));
 }
 
-export default function Editor({ src, init, onBack, onPaywall }: {
-  src: Source; init?: { params: Params; strokes: Stroke[]; art?: string }; onBack: () => void; onPaywall: () => void;
+export default function Editor({ src, init, trace, onBack, onPaywall }: {
+  src: Source; trace?: boolean; init?: { params: Params; strokes: Stroke[]; art?: string }; onBack: () => void; onPaywall: () => void;
 }) {
   const [params, setParams] = useState<Params>(init?.params ?? { mode: 'outline', detail: 0.5, thick: 0 });
   const [strokes, setStrokes] = useState<Stroke[]>(init?.strokes ?? []);
@@ -47,13 +48,18 @@ export default function Editor({ src, init, onBack, onPaywall }: {
   const art = useRef<string | undefined>(init?.art);
   const [gen, setGen] = useState(0); // bump = draw a new HD version (costs 1 HD)
   const [limit, setLimit] = useState(false);
+  const orig = src.photo ?? src.b64; // the user's picture; b64 is the HD line art once it is drawn
+  const isHd = !!b64 && b64 !== orig;
+  const sent = isHd && params.mode === 'shade' ? { ...params, photo: orig } : params;
+  const [layer, setLayer] = useState<string | null>(null); // tracing mode is open with this image
+  const autoTrace = useRef(!!trace); // came from "Trace with camera": open it once the first stencil is ready
   const b64Prev = useRef(''); // shown again if a new HD version can't be drawn
 
   useEffect(() => {
     if (b64) return;
     let on = true;
     setBusy(true);
-    userId().then(async (u) => (u && await consent()) ? redraw(src.b64, u) : {}).then(async (r: Awaited<ReturnType<typeof redraw>>) => {
+    userId().then(async (u) => (u && await consent()) ? redraw(orig, u) : {}).then(async (r: Awaited<ReturnType<typeof redraw>>) => {
       if (r.limit) { setNote(t(r.limit === 'pro' ? 'basicPro' : 'basicFree')); setLimit(true); }
       if (r.limit === 'free') onPaywall(); // free HD used up: show plans now, not only after the 3rd export
       if (r.b64) art.current = await saveArt(`${src.id}${gen ? `-${gen}` : ''}`, r.b64).catch(() => undefined);
@@ -61,8 +67,11 @@ export default function Editor({ src, init, onBack, onPaywall }: {
     });
     return () => { on = false; };
   }, [gen]);
+  const go = () => { setLimit(false); setNote(''); b64Prev.current = b64; setB64(''); setGen((g) => g + 1); };
+  const paid = isPaid();
+  useEffect(() => { if (paid && limit) go(); }, [paid]); // paid on the plans screen: draw the HD this picture was waiting for
   function newHd() {
-    const go = () => { b64Prev.current = b64; setB64(''); setGen((g) => g + 1); };
+    if (limit) return go(); // the basic stencil is on screen, nothing to lose
     Alert.alert(t('newHdAsk'), '', [{ text: t('close'), style: 'cancel' }, { text: t('yes'), onPress: go }]);
   }
   function back() {
@@ -70,11 +79,19 @@ export default function Editor({ src, init, onBack, onPaywall }: {
     onBack();
   }
 
+  async function openTrace() {
+    setBusy(true); setErr('');
+    try { setLayer(await traceLayer(b64, sent, strokes)); mark('traced'); } catch { setErr(t('error')); } finally { setBusy(false); }
+  }
+  useEffect(() => { if (img && b64 && autoTrace.current) { autoTrace.current = false; openTrace(); } }, [img, b64]);
+
+  useBack(back);
+
   useEffect(() => {
     if (!b64) return;
     let on = true;
     setBusy(true); setErr('');
-    preview(b64, params).then((u) => {
+    preview(b64, sent).then((u) => {
       if (!get().stenciled) { set({ stenciled: true }); mark('first_stencil'); }
       if (on) setImg(u);
     }).catch(() => on && setErr(t('error'))).finally(() => on && setBusy(false));
@@ -112,18 +129,18 @@ export default function Editor({ src, init, onBack, onPaywall }: {
     const req = (parseFloat(width.replace(',', '.')) || 10) * (unit === 'in' ? 2.54 : 1);
     setBusy(true); setErr(''); setNote('');
     try {
-      const r = await exportFile(b64, params, strokes, out, req, paper, mirror);
+      const r = await exportFile(b64, sent, strokes, out, req, paper, mirror);
       if (out === 'pdf' && r.widthCm && r.widthCm < req - 0.05) setNote(t('fitted', { w: r.widthCm }));
       await deliver(r.bytes, out);
       const done = get().done + 1;
-      set({ done, exports: get().pro ? get().exports : get().exports + 1 });
+      set({ done, exports: isPaid() ? get().exports : get().exports + 1 });
       mark('exports', done);
       remember({ id: src.id, uri: src.uri, art: art.current, w: src.w, h: src.h, params, strokes });
       if (done === 2 && !get().rated) { // after the 2nd good result, never at launch; OS limits how often it shows
         set({ rated: true });
         StoreReview.isAvailableAsync().then((ok) => { if (ok) return StoreReview.requestReview(); }).catch(() => {});
       }
-      if (!canExport() || (done === 1 && !get().pro)) onPaywall(); // first stencil in hand (Sergey 18.12: offer at the moment of success) or last free export used
+      if (!canExport() || (done === 1 && !isPaid())) onPaywall(); // first stencil in hand (Sergey 18.12: offer at the moment of success) or last free export used
     } catch { setErr(t('error')); } finally { setBusy(false); }
   }
 
@@ -136,7 +153,7 @@ export default function Editor({ src, init, onBack, onPaywall }: {
       <Image source={require('../assets/pattern.png')} resizeMode="repeat" style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', opacity: 0.07 }} />
       <View style={[s.row, { justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 8 }]}>
         <Pressable onPress={back} accessibilityRole="button" hitSlop={12}><Text style={{ color: C.text, fontSize: 16 }}>‹ {t('back')}</Text></Pressable>
-        {!get().pro && <Text style={{ color: C.dim, fontSize: 13 }}>{t('freeLeft', { n: freeLeft() })}</Text>}
+        {!paid && <Text style={{ color: C.dim, fontSize: 13 }}>{t('freeLeft', { n: freeLeft() })}</Text>}
       </View>
 
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', marginHorizontal: 12 }}
@@ -164,12 +181,14 @@ export default function Editor({ src, init, onBack, onPaywall }: {
       <ScrollView style={{ maxHeight: '46%', backgroundColor: 'rgba(14,14,16,0.92)', borderTopWidth: 1, borderTopColor: C.line }} contentContainerStyle={{ padding: 16, paddingTop: 8 }}>
         <Seg<Mode> value={params.mode} onChange={(mode) => p({ mode })}
           options={[{ id: 'outline', label: t('outline') }, { id: 'shade', label: t('shade') }, { id: 'bold', label: t('bold') }]} />
-        {!!art.current && Platform.OS !== 'web' && <View style={[s.row, { marginTop: 10 }]}>
+        {((!!art.current && Platform.OS !== 'web') || (limit && paid)) && <View style={[s.row, { marginTop: 10 }]}>
           <Btn label={t('newHd')} onPress={newHd} disabled={busy} />
         </View>}
-        <Text style={s.label}>{t('detail')}</Text>
-        <Slider minimumValue={0} maximumValue={1} step={0.05} value={params.detail} onSlidingComplete={(detail) => p({ detail })}
-          minimumTrackTintColor={C.accent} maximumTrackTintColor={C.line} thumbTintColor={C.accent} />
+        {(!isHd || params.mode === 'shade') && <>
+          <Text style={s.label}>{t('detail')}</Text>
+          <Slider minimumValue={0} maximumValue={1} step={0.05} value={params.detail} onSlidingComplete={(detail) => p({ detail })}
+            minimumTrackTintColor={C.accent} maximumTrackTintColor={C.line} thumbTintColor={C.accent} />
+        </>}
         <Text style={s.label}>{t('thickness')}</Text>
         <Slider minimumValue={0} maximumValue={10} step={1} value={params.thick} onSlidingComplete={(thick) => p({ thick })}
           minimumTrackTintColor={C.accent} maximumTrackTintColor={C.line} thumbTintColor={C.accent} />
@@ -204,10 +223,14 @@ export default function Editor({ src, init, onBack, onPaywall }: {
           <Btn primary label={t('pdf')} onPress={() => doExport('pdf')} disabled={busy || !img} />
           <Btn label={t('png')} onPress={() => doExport('png')} disabled={busy || !img} />
         </View>
+        <View style={[s.row, { marginTop: 10 }]}>
+          <Btn label={t('trace')} onPress={openTrace} disabled={busy || !img} />
+        </View>
         {Platform.OS !== 'web' && <View style={[s.row, { marginTop: 10 }]}>
           <Btn label={t('share')} onPress={() => shareCard(card.current).catch(() => {})} disabled={busy || !img} />
         </View>}
       </ScrollView>
+      {layer && <Trace uri={layer} aspect={src.w / src.h} onClose={() => setLayer(null)} />}
       {img && <ShareCard ref={card} src={src.uri} stencil={img} aspect={src.w / src.h} />}
     </View>
   );

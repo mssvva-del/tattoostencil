@@ -5,8 +5,8 @@ import * as Picker from 'expo-image-picker';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
 
-/** hd = b64 is already the HD line art (reopened from Recent), no new redraw. */
-export interface Source { id: string; uri: string; b64: string; w: number; h: number; hd?: boolean }
+/** hd = b64 is already the HD line art (reopened from Recent), no new redraw; photo = the original picture behind it. */
+export interface Source { id: string; uri: string; b64: string; w: number; h: number; hd?: boolean; photo?: string }
 const MAX_SIDE = 1600; // server works at 1400 px; keeps upload well under the 4 MB API limit
 
 /** Gallery or camera with the system crop UI, downsized to a JPEG the API accepts. null = cancelled/denied. */

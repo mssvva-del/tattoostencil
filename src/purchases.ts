@@ -20,7 +20,8 @@ const MOCK = process.env.EXPO_PUBLIC_QA === '1';
 const key = Platform.OS === 'ios' ? KEYS.ios : KEYS.android;
 const pkgs: Partial<Record<Plan, PurchasesPackage>> = {};
 const active = (ci: CustomerInfo) => !!ci.entitlements.active[ENTITLEMENT];
-const sync = (ci: CustomerInfo) => set({ pro: active(ci) });
+// pack20 is our only one-time product. A pack bought on the web is known only to the server (refreshWeb), so keep it while signed in.
+const sync = (ci: CustomerInfo) => set({ pro: active(ci), pack: ci.nonSubscriptionTransactions.length > 0 || (!!get().session && !!get().pack) });
 
 // ---- Email sign-in (web and app): 6-digit code via /api/ts -> RevenueCat customer u_<hmac>. The app logs RevenueCat in with it,
 // so a plan bought on the web or in the other store works everywhere. Web pays with Dodo. Design: DESIGN_WEB_V3.md.
@@ -44,12 +45,12 @@ export async function signIn(email: string, code: string): Promise<boolean> {
     const me = { ...(await r.json()), email: email.trim().toLowerCase() };
     if (!WEB && !MOCK && key) sync((await RC.logIn(me.user)).customerInfo); // store purchases move to this account
     set({ session: me });
-    if (WEB) await refreshWeb();
+    await refreshWeb();
     return true;
   } catch { return false; }
 }
 export async function signOut() {
-  set({ session: undefined, pro: false });
+  set({ session: undefined, pro: false, pack: false });
   if (!WEB && !MOCK && key) await RC.logOut().then(sync).catch(() => {});
 }
 /** App Store 5.1.1(v): delete the account (RevenueCat customer + server rows). Store subscriptions are cancelled in the store. */
@@ -60,15 +61,15 @@ export async function deleteAccount(): Promise<boolean> {
   await signOut();
   return true;
 }
-/** Pro flag from the server quota (the plan is a RevenueCat entitlement). */
-export async function refreshWeb(): Promise<{ left: number; paid: boolean } | null> {
+/** Plan and pack from the server quota. In the app the plan comes from the store SDK, only the pack is taken here. */
+export async function refreshWeb(): Promise<{ left: number; paid: boolean; pack?: boolean } | null> {
   const s = session();
   if (!s) return null;
   try {
     const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'quota', user: s.user }) });
     if (!r.ok) return null;
     const q = await r.json();
-    set({ pro: q.paid });
+    set(WEB ? { pro: q.paid, pack: !!q.pack } : { pack: !!q.pack || get().pack });
     return q;
   } catch { return null; }
 }
@@ -85,7 +86,11 @@ export async function checkout(plan: WebPlan): Promise<boolean> {
 /** Back from Dodo (?paid=plan): the webhook may land a few seconds later. */
 async function afterPay() {
   if (!new URLSearchParams(location.search).get('paid')) return;
-  for (let i = 0; i < 8 && !(await refreshWeb())?.paid; i++) await new Promise((r) => setTimeout(r, 3000));
+  for (let i = 0; i < 8; i++) {
+    const q = await refreshWeb();
+    if (q?.paid || q?.pack) break;
+    await new Promise((r) => setTimeout(r, 3000));
+  }
   history.replaceState(null, '', location.pathname);
 }
 
@@ -95,6 +100,7 @@ export function initPurchases() {
   RC.configure({ apiKey: key });
   RC.addCustomerInfoUpdateListener(sync);
   RC.getCustomerInfo().then(sync).catch(() => {}); // offline: keep the saved flag
+  refreshWeb(); // signed in: a pack bought on the web
   RC.getOfferings().then(async (o) => {
     for (const p of o.current?.availablePackages ?? []) { const id = pkgOf(p); if (id) pkgs[id] = p; }
     // 7-day free trial on yearly plans (Sergey 18.12). Android lists only offers the user can still get; iOS asks eligibility.
@@ -111,7 +117,7 @@ export const hasTrial = (p: Plan) => trials.has(p);
 
 /** Funnel step on the anonymous RevenueCat customer (install = customer created, purchase = RevenueCat itself).
  *  Only counters and dates, no images or personal data. */
-export function mark(step: 'first_stencil' | 'exports' | 'paywall_seen', value: string | number = new Date().toISOString()) {
+export function mark(step: 'first_stencil' | 'exports' | 'paywall_seen' | 'traced', value: string | number = new Date().toISOString()) {
   if (WEB || MOCK || !key) return;
   RC.setAttributes({ [step]: String(value) }).catch(() => {});
 }
@@ -129,7 +135,7 @@ export const price = (p: Plan, usd: string) => pkgs[p]?.product.priceString ?? u
 
 export async function purchase(id: Plan): Promise<boolean> {
   if (WEB) return checkout(id);
-  if (MOCK) { if (id !== 'pack20') set({ pro: true }); return true; }
+  if (MOCK) { set(id === 'pack20' ? { pack: true } : { pro: true }); return true; }
   const p = pkgs[id];
   if (!p) return false;
   try {
@@ -141,5 +147,5 @@ export async function purchase(id: Plan): Promise<boolean> {
 
 export async function restore(): Promise<boolean> {
   if (MOCK || !key) return false;
-  try { const ci = await RC.restorePurchases(); sync(ci); return active(ci); } catch { return false; }
+  try { const ci = await RC.restorePurchases(); sync(ci); return active(ci) || ci.nonSubscriptionTransactions.length > 0; } catch { return false; }
 }
