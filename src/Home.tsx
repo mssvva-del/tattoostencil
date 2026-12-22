@@ -11,7 +11,7 @@ const AFTER = require('../assets/hero_after.jpg');
 /** Looping wipe: colour flash on the left of the line, our stencil on the right. */
 function Hero() {
   const [w, setW] = useState(0);
-  const { height } = useWindowDimensions();
+  const win = useWindowDimensions();
   const x = useRef(new Animated.Value(0.5)).current;
   useEffect(() => {
     const go = (to: number) => Animated.timing(x, { toValue: to, duration: 1800, easing: Easing.inOut(Easing.cubic), useNativeDriver: false });
@@ -22,7 +22,7 @@ function Hero() {
   const left = x.interpolate({ inputRange: [0, 1], outputRange: [0, w] });
   return (
     // small phones: the picture gives way so that "Choose photo" stays on the first screen
-    <View style={[h.card, { maxWidth: Math.max(180, (height - 330) * 0.75) }]} onLayout={(e) => setW(e.nativeEvent.layout.width)} accessible accessibilityLabel={`${t('before')} → ${t('after')}`}>
+    <View style={[h.card, { width: Math.min(win.width - 40, 680, Math.max(180, (win.height - 330) * 0.75)) }]} onLayout={(e) => setW(e.nativeEvent.layout.width)} accessible accessibilityLabel={`${t('before')} → ${t('after')}`}>
       {w > 0 && <>
         <Image source={AFTER} style={{ width: w, height: w * 4 / 3 }} />
         <Animated.View style={[StyleSheet.absoluteFill, { width: left, overflow: 'hidden' }]}>
@@ -85,7 +85,7 @@ export default function Home({ recent, onPick, onTrace, onOpen, onMenu }: { rece
 const h = StyleSheet.create({
   title: { color: C.text, fontSize: 34, fontWeight: '900', letterSpacing: -0.5 },
   tagline: { color: C.dim, fontSize: 16, lineHeight: 22, marginTop: 6, marginBottom: 20 },
-  card: { width: '100%', alignSelf: 'center', aspectRatio: 3 / 4, borderRadius: 22, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line,
+  card: { alignSelf: 'center', aspectRatio: 3 / 4, borderRadius: 22, overflow: 'hidden', backgroundColor: C.card, borderWidth: 1, borderColor: C.line,
     shadowColor: C.accent, shadowOpacity: 0.35, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 10 },
   divider: { position: 'absolute', top: 0, bottom: 0, width: 3, marginLeft: -1.5, backgroundColor: '#fff',
     shadowColor: C.accent, shadowOpacity: 1, shadowRadius: 10, shadowOffset: { width: 0, height: 0 } },
