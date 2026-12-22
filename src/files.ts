@@ -9,10 +9,11 @@ import { Platform } from 'react-native';
 export interface Source { id: string; uri: string; b64: string; w: number; h: number; hd?: boolean; photo?: string }
 const MAX_SIDE = 1600; // server works at 1400 px; keeps upload well under the 4 MB API limit
 
-/** Gallery or camera with the system crop UI, downsized to a JPEG the API accepts. null = cancelled/denied. */
+/** Gallery or camera (Android: with the crop screen), downsized to a JPEG the API accepts. null = cancelled/denied. */
 export async function pickImage(camera: boolean): Promise<Source | null> {
   if (camera && !(await Picker.requestCameraPermissionsAsync()).granted) return null;
-  const opts: Picker.ImagePickerOptions = { mediaTypes: ['images'], allowsEditing: true, quality: 1 };
+  // iOS crops to a square only: a tall sketch lost its top and bottom (found 22.12). Whole picture there, free crop on Android.
+  const opts: Picker.ImagePickerOptions = { mediaTypes: ['images'], allowsEditing: Platform.OS !== 'ios', quality: 1 };
   const r = camera ? await Picker.launchCameraAsync(opts) : await Picker.launchImageLibraryAsync(opts);
   const a = r.canceled ? null : r.assets[0];
   if (!a) return null;

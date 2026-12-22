@@ -46,5 +46,5 @@ export async function traceLayer(image: string, p: Params, strokes: Stroke[]): P
 }
 
 export function exportFile(image: string, p: Params, strokes: Stroke[], out: 'png' | 'pdf', widthCm: number, paper: 'a4' | 'letter', mirror: boolean) {
-  return post({ image, ...p, strokes, out, width_cm: widthCm, paper, mirror: mirror ? 1 : 0 });
+  return post({ image, ...p, strokes, out: out === 'png' ? 'print' : out, width_cm: widthCm, paper, mirror: mirror ? 1 : 0 });
 }
