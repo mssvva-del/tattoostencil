@@ -29,7 +29,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - name: App
         run: |
-          . qa/builds.env; QA_RUN=$(gh run list -w qa-build -b qa -s success -L1 --json databaseId -q '.[0].databaseId')
+          . qa/builds.env; . qa/builds.env
           if [ -n "${{ matrix.real }}" ]; then
             gh run download $REAL_RUN -n tattoostencil-aab
             curl -sSLfo bt.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
@@ -68,7 +68,7 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - run: QA_RUN=$(gh run list -w qa-build -b qa -s success -L1 --json databaseId -q '.[0].databaseId'); for i in $(seq 60); do gh run download $QA_RUN -n qa-ios && break; sleep 30; done; mkdir app && tar -xzf app.tgz -C app
+      - run: . qa/builds.env; for i in $(seq 60); do gh run download $QA_RUN -n qa-ios && break; sleep 30; done; mkdir app && tar -xzf app.tgz -C app
       - run: curl -Ls https://get.maestro.mobile.dev | bash; brew install coreutils >/dev/null 2>&1 || true
       - name: Simulator
         env: { DEVICE: '${{ matrix.device }}' }
