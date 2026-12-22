@@ -1,1 +1,1 @@
-android-real
+android-real android-main android-pay android-langs android-small-old

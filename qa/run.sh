@@ -7,7 +7,8 @@ if [ $P = android ]; then
   adb root; sleep 3; adb wait-for-device; adb reverse tcp:8787 tcp:8787; adb install -r app.apk
   adb push ../assets/hero_before.jpg /sdcard/Pictures/photo.jpg
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/photo.jpg
-  adb shell settings put global window_animation_scale 0; adb logcat -c
+  adb shell settings put global window_animation_scale 0; adb shell settings put global hide_error_dialogs 1 # the emulator's own launcher hangs
+  adb shell 'input keyevent 4'; sleep 15; adb logcat -c
 else
   xcrun simctl addmedia "$UDID" ../assets/hero_before.jpg; D="--udid $UDID"
 fi
