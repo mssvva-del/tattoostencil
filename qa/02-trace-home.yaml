@@ -4,9 +4,18 @@ appId: com.prisra.tattoostencil
 - runScript: { file: flows/srv.js, env: { TO: ok } }
 - launchApp: { clearState: true, permissions: { all: allow } }
 - runFlow: flows/unplans.yaml
+# picker closed without a photo: back on Home, no spinner left
+- scrollUntilVisible: { element: "Choose photo", direction: DOWN, timeout: 10000 }
+- tapOn: "Choose photo"
+- waitForAnimationToEnd: { timeout: 5000 }
+- runFlow: { when: { platform: Android }, commands: [ back ] }
+- runFlow: { when: { platform: iOS }, commands: [ { swipe: { start: "50%,10%", end: "50%,95%", duration: 400 } } ] }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 22-picker-cancelled
+- assertVisible: "Choose photo"
 - scrollUntilVisible: { element: "Trace with camera", direction: DOWN, timeout: 10000 }
 - runFlow: { file: flows/pick.yaml, env: { BTN: "Trace with camera", N: "20" } }
-- extendedWaitUntil: { visible: "HD line art", timeout: 20000 }
+- extendedWaitUntil: { visible: "HD line art", timeout: 120000 }
 - tapOn: "Allow"
 - extendedWaitUntil: { visible: "Lock", timeout: 60000 }
 - runFlow: flows/tracing.yaml

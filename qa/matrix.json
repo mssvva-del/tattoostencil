@@ -30,6 +30,12 @@
    "profile": "pixel_7",
    "flows": "90-real.yaml",
    "real": "1"
+  },
+  {
+   "name": "small",
+   "api": 33,
+   "profile": "Nexus 4",
+   "flows": "01-main.yaml 02-trace-home.yaml"
   }
  ],
  "ios": [
@@ -46,7 +52,12 @@
   {
    "name": "small",
    "device": "iPhone SE .3rd generation.",
-   "flows": "01-main.yaml 05-langs.yaml"
+   "flows": "01-main.yaml"
+  },
+  {
+   "name": "langs",
+   "device": "iPhone SE .3rd generation.",
+   "flows": "05-langs.yaml"
   }
  ]
 }

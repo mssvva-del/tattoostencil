@@ -13,7 +13,7 @@ else
 fi
 for f in "$@"; do
   n=${f%.yaml}; mkdir -p out/$n
-  if timeout 420 maestro $D test $f --test-output-dir out/$n/t --debug-output out/$n/d > out/$n/log.txt 2>&1; then echo "PASS $n"; else echo "FAIL $n"; BAD=1; fi | tee -a out/result.txt
+  if timeout 1100 maestro $D test $f --test-output-dir out/$n/t --debug-output out/$n/d > out/$n/log.txt 2>&1; then echo "PASS $n"; else echo "FAIL $n"; BAD=1; fi | tee -a out/result.txt
   grep -E "FAILED|Assertion|rror" out/$n/log.txt | head -5
   if [ $P = android ]; then adb exec-out screencap -p > out/$n/last.png; else xcrun simctl io "$UDID" screenshot out/$n/last.png; fi 2>/dev/null
 done

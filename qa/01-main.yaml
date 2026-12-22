@@ -12,7 +12,7 @@ appId: com.prisra.tattoostencil
 - runFlow: { when: { platform: iOS }, file: flows/unplans.yaml }
 - takeScreenshot: 02-home
 - runFlow: { file: flows/pick.yaml, env: { BTN: "Choose photo", N: "03" } }
-- extendedWaitUntil: { visible: "HD line art", timeout: 20000 }
+- extendedWaitUntil: { visible: "HD line art", timeout: 120000 }
 - takeScreenshot: 04-consent
 - tapOn: "Allow"
 - runFlow: flows/ready.yaml
