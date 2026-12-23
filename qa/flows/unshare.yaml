@@ -10,3 +10,6 @@ appId: com.prisra.tattoostencil
       - swipe: { start: "50%,61%", end: "50%,98%", duration: 300 }
       - waitForAnimationToEnd: { timeout: 3000 }
       - runFlow: { when: { visible: "Copy" }, commands: [ { tapOn: { point: "91%,11%" } }, { waitForAnimationToEnd: { timeout: 3000 } } ] }
+      - runFlow: # Apple's "Enjoying TattooStencil?" card after the 2nd export is drawn by the system over the app
+          when: { notVisible: "Export PNG|Choose your plan" }
+          commands: [ { takeScreenshot: "${N}-rate" }, { tapOn: { point: "50%,64%" } }, { waitForAnimationToEnd: { timeout: 3000 } } ]

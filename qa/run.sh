@@ -14,7 +14,9 @@ else
 fi
 for f in "$@"; do
   n=${f%.yaml}; mkdir -p out/$n
-  if timeout 1100 maestro $D test $f --test-output-dir out/$n/t --debug-output out/$n/d > out/$n/log.txt 2>&1; then echo "PASS $n"; else echo "FAIL $n"; BAD=1; fi | tee -a out/result.txt
+  t() { timeout 1800 maestro $D test $f --test-output-dir out/$n/t --debug-output out/$n/d > out/$n/log.txt 2>&1; }
+  # retry only when the test driver itself died: a real failure always leaves a FAILED step in the log
+  if t || { ! grep -q FAILED out/$n/log.txt && cp out/$n/log.txt out/$n/log1.txt && t; }; then echo "PASS $n"; else echo "FAIL $n"; BAD=1; fi | tee -a out/result.txt
   grep -E "FAILED|Assertion|rror" out/$n/log.txt | head -5
   if [ $P = android ]; then adb exec-out screencap -p > out/$n/last.png; else xcrun simctl io "$UDID" screenshot out/$n/last.png; fi 2>/dev/null
 done

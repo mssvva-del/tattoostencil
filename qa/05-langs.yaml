@@ -62,8 +62,8 @@ appId: com.prisra.tattoostencil
 - scrollUntilVisible: { element: ".*Deutsch.*", direction: DOWN, timeout: 8000 }
 - tapOn: ".*Deutsch.*"
 - takeScreenshot: L-de-1-menu
-- scrollUntilVisible: { element: "Tarife \\& HD", direction: UP, timeout: 8000 }
-- tapOn: "Tarife \\& HD"
+- scrollUntilVisible: { element: "Tarife . HD.*", direction: UP, timeout: 8000 }
+- tapOn: "Tarife . HD.*"
 - waitForAnimationToEnd: { timeout: 1500 }
 - takeScreenshot: L-de-2-plans
 - scrollUntilVisible: { element: "Nicht jetzt", direction: DOWN, timeout: 8000 }
@@ -158,8 +158,8 @@ appId: com.prisra.tattoostencil
 - scrollUntilVisible: { element: ".*Nederlands.*", direction: DOWN, timeout: 8000 }
 - tapOn: ".*Nederlands.*"
 - takeScreenshot: L-nl-1-menu
-- scrollUntilVisible: { element: "Abonnementen \\& HD", direction: UP, timeout: 8000 }
-- tapOn: "Abonnementen \\& HD"
+- scrollUntilVisible: { element: "Abonnementen . HD.*", direction: UP, timeout: 8000 }
+- tapOn: "Abonnementen . HD.*"
 - waitForAnimationToEnd: { timeout: 1500 }
 - takeScreenshot: L-nl-2-plans
 - scrollUntilVisible: { element: "Niet nu", direction: DOWN, timeout: 8000 }
