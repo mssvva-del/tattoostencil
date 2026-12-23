@@ -1,1 +1,1 @@
-ios-pay ios-langs
+ios-pay

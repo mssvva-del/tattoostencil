@@ -1,7 +1,8 @@
 appId: com.prisra.tattoostencil
 ---
+# unconditional: iOS reports controls scrolled under the picture as visible
 - repeat:
-    times: 5
-    while: { notVisible: "Outline" }
+    times: 3
     commands:
       - swipe: { start: "2%,68%", end: "2%,92%", duration: 500 }
+- waitForAnimationToEnd: { timeout: 2000 }

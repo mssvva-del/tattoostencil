@@ -47,7 +47,7 @@
   {
    "name": "pay",
    "device": "iPhone 1[67] Pro",
-   "flows": "03-pack.yaml 04-free.yaml"
+   "flows": "04-free.yaml 03-pack.yaml"
   },
   {
    "name": "small",
