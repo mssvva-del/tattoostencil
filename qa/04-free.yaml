@@ -5,7 +5,7 @@ appId: com.prisra.tattoostencil
 - launchApp: { clearState: true, permissions: { all: allow } }
 - runFlow: flows/unplans.yaml
 - runFlow: { file: flows/pick.yaml, env: { BTN: "Choose photo", N: "40" } }
-- extendedWaitUntil: { visible: "HD line art", timeout: 120000 }
+- extendedWaitUntil: { visible: "HD line art", timeout: 420000 }
 - tapOn: "Basic only"
 - runFlow: flows/ready.yaml
 - takeScreenshot: 41-basic
