@@ -9,7 +9,7 @@ appId: com.prisra.tattoostencil
 - tapOn: "Choose photo"
 - waitForAnimationToEnd: { timeout: 5000 }
 - runFlow: { when: { platform: Android }, commands: [ back ] }
-- runFlow: { when: { platform: iOS }, commands: [ { swipe: { start: "50%,10%", end: "50%,95%", duration: 400 } } ] }
+- runFlow: { when: { platform: iOS }, commands: [ { extendedWaitUntil: { visible: "Photo, .*", timeout: 60000 } }, { takeScreenshot: 22-picker-open }, { tapOn: { point: "9%,12%" } } ] }
 - waitForAnimationToEnd: { timeout: 3000 }
 - takeScreenshot: 22-picker-cancelled
 - assertVisible: "Choose photo"

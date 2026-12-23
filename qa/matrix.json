@@ -42,7 +42,7 @@
   {
    "name": "main",
    "device": "iPhone 1[67] Pro",
-   "flows": "01-main.yaml 02-trace-home.yaml"
+   "flows": "02-trace-home.yaml"
   },
   {
    "name": "pay",

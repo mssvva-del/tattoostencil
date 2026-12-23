@@ -9,13 +9,13 @@ appId: com.prisra.tattoostencil
 - runFlow: flows/ready.yaml
 - tapOn: { text: ".*Back", index: 0 }
 - tapOn: "Menu"
-- scrollUntilVisible: { element: "Language", direction: DOWN, timeout: 8000 }
-- tapOn: "Language"
-- scrollUntilVisible: { element: ".*Español", direction: DOWN, timeout: 8000 }
-- tapOn: ".*Español"
+- scrollUntilVisible: { element: "Language.*", direction: DOWN, timeout: 8000 }
+- tapOn: "Language.*"
+- scrollUntilVisible: { element: ".*Español.*", direction: DOWN, timeout: 8000 }
+- tapOn: ".*Español.*"
 - takeScreenshot: L-es-1-menu
-- scrollUntilVisible: { element: "Planes y HD", direction: UP, timeout: 8000 }
-- tapOn: "Planes y HD"
+- scrollUntilVisible: { element: "Planes y HD.*", direction: UP, timeout: 8000 }
+- tapOn: "Planes y HD.*"
 - waitForAnimationToEnd: { timeout: 1500 }
 - takeScreenshot: L-es-2-plans
 - scrollUntilVisible: { element: "Ahora no", direction: DOWN, timeout: 8000 }
@@ -33,13 +33,13 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: ".*Atrás", index: 0 }
 - takeScreenshot: L-es-0-home
 - tapOn: "Menú"
-- scrollUntilVisible: { element: "Idioma", direction: DOWN, timeout: 8000 }
-- tapOn: "Idioma"
-- scrollUntilVisible: { element: ".*Português", direction: DOWN, timeout: 8000 }
-- tapOn: ".*Português"
+- scrollUntilVisible: { element: "Idioma.*", direction: DOWN, timeout: 8000 }
+- tapOn: "Idioma.*"
+- scrollUntilVisible: { element: ".*Português.*", direction: DOWN, timeout: 8000 }
+- tapOn: ".*Português.*"
 - takeScreenshot: L-pt-1-menu
-- scrollUntilVisible: { element: "Planos e HD", direction: UP, timeout: 8000 }
-- tapOn: "Planos e HD"
+- scrollUntilVisible: { element: "Planos e HD.*", direction: UP, timeout: 8000 }
+- tapOn: "Planos e HD.*"
 - waitForAnimationToEnd: { timeout: 1500 }
 - takeScreenshot: L-pt-2-plans
 - scrollUntilVisible: { element: "Agora não", direction: DOWN, timeout: 8000 }
@@ -57,10 +57,10 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: ".*Voltar", index: 0 }
 - takeScreenshot: L-pt-0-home
 - tapOn: "Menu"
-- scrollUntilVisible: { element: "Idioma", direction: DOWN, timeout: 8000 }
-- tapOn: "Idioma"
-- scrollUntilVisible: { element: ".*Deutsch", direction: DOWN, timeout: 8000 }
-- tapOn: ".*Deutsch"
+- scrollUntilVisible: { element: "Idioma.*", direction: DOWN, timeout: 8000 }
+- tapOn: "Idioma.*"
+- scrollUntilVisible: { element: ".*Deutsch.*", direction: DOWN, timeout: 8000 }
+- tapOn: ".*Deutsch.*"
 - takeScreenshot: L-de-1-menu
 - scrollUntilVisible: { element: "Tarife \\& HD", direction: UP, timeout: 8000 }
 - tapOn: "Tarife \\& HD"
@@ -81,13 +81,13 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: ".*Zurück", index: 0 }
 - takeScreenshot: L-de-0-home
 - tapOn: "Menü"
-- scrollUntilVisible: { element: "Sprache", direction: DOWN, timeout: 8000 }
-- tapOn: "Sprache"
-- scrollUntilVisible: { element: ".*Français", direction: DOWN, timeout: 8000 }
-- tapOn: ".*Français"
+- scrollUntilVisible: { element: "Sprache.*", direction: DOWN, timeout: 8000 }
+- tapOn: "Sprache.*"
+- scrollUntilVisible: { element: ".*Français.*", direction: DOWN, timeout: 8000 }
+- tapOn: ".*Français.*"
 - takeScreenshot: L-fr-1-menu
-- scrollUntilVisible: { element: "Offres et HD", direction: UP, timeout: 8000 }
-- tapOn: "Offres et HD"
+- scrollUntilVisible: { element: "Offres et HD.*", direction: UP, timeout: 8000 }
+- tapOn: "Offres et HD.*"
 - waitForAnimationToEnd: { timeout: 1500 }
 - takeScreenshot: L-fr-2-plans
 - scrollUntilVisible: { element: "Plus tard", direction: DOWN, timeout: 8000 }
@@ -105,13 +105,13 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: ".*Retour", index: 0 }
 - takeScreenshot: L-fr-0-home
 - tapOn: "Menu"
-- scrollUntilVisible: { element: "Langue", direction: DOWN, timeout: 8000 }
-- tapOn: "Langue"
-- scrollUntilVisible: { element: ".*Italiano", direction: DOWN, timeout: 8000 }
-- tapOn: ".*Italiano"
+- scrollUntilVisible: { element: "Langue.*", direction: DOWN, timeout: 8000 }
+- tapOn: "Langue.*"
+- scrollUntilVisible: { element: ".*Italiano.*", direction: DOWN, timeout: 8000 }
+- tapOn: ".*Italiano.*"
 - takeScreenshot: L-it-1-menu
-- scrollUntilVisible: { element: "Piani e HD", direction: UP, timeout: 8000 }
-- tapOn: "Piani e HD"
+- scrollUntilVisible: { element: "Piani e HD.*", direction: UP, timeout: 8000 }
+- tapOn: "Piani e HD.*"
 - waitForAnimationToEnd: { timeout: 1500 }
 - takeScreenshot: L-it-2-plans
 - scrollUntilVisible: { element: "Non ora", direction: DOWN, timeout: 8000 }
@@ -129,13 +129,13 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: ".*Indietro", index: 0 }
 - takeScreenshot: L-it-0-home
 - tapOn: "Menu"
-- scrollUntilVisible: { element: "Lingua", direction: DOWN, timeout: 8000 }
-- tapOn: "Lingua"
-- scrollUntilVisible: { element: ".*Polski", direction: DOWN, timeout: 8000 }
-- tapOn: ".*Polski"
+- scrollUntilVisible: { element: "Lingua.*", direction: DOWN, timeout: 8000 }
+- tapOn: "Lingua.*"
+- scrollUntilVisible: { element: ".*Polski.*", direction: DOWN, timeout: 8000 }
+- tapOn: ".*Polski.*"
 - takeScreenshot: L-pl-1-menu
-- scrollUntilVisible: { element: "Plany i HD", direction: UP, timeout: 8000 }
-- tapOn: "Plany i HD"
+- scrollUntilVisible: { element: "Plany i HD.*", direction: UP, timeout: 8000 }
+- tapOn: "Plany i HD.*"
 - waitForAnimationToEnd: { timeout: 1500 }
 - takeScreenshot: L-pl-2-plans
 - scrollUntilVisible: { element: "Nie teraz", direction: DOWN, timeout: 8000 }
@@ -153,10 +153,10 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: ".*Wstecz", index: 0 }
 - takeScreenshot: L-pl-0-home
 - tapOn: "Menu"
-- scrollUntilVisible: { element: "Język", direction: DOWN, timeout: 8000 }
-- tapOn: "Język"
-- scrollUntilVisible: { element: ".*Nederlands", direction: DOWN, timeout: 8000 }
-- tapOn: ".*Nederlands"
+- scrollUntilVisible: { element: "Język.*", direction: DOWN, timeout: 8000 }
+- tapOn: "Język.*"
+- scrollUntilVisible: { element: ".*Nederlands.*", direction: DOWN, timeout: 8000 }
+- tapOn: ".*Nederlands.*"
 - takeScreenshot: L-nl-1-menu
 - scrollUntilVisible: { element: "Abonnementen \\& HD", direction: UP, timeout: 8000 }
 - tapOn: "Abonnementen \\& HD"
@@ -177,13 +177,13 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: ".*Terug", index: 0 }
 - takeScreenshot: L-nl-0-home
 - tapOn: "Menu"
-- scrollUntilVisible: { element: "Taal", direction: DOWN, timeout: 8000 }
-- tapOn: "Taal"
-- scrollUntilVisible: { element: ".*Türkçe", direction: DOWN, timeout: 8000 }
-- tapOn: ".*Türkçe"
+- scrollUntilVisible: { element: "Taal.*", direction: DOWN, timeout: 8000 }
+- tapOn: "Taal.*"
+- scrollUntilVisible: { element: ".*Türkçe.*", direction: DOWN, timeout: 8000 }
+- tapOn: ".*Türkçe.*"
 - takeScreenshot: L-tr-1-menu
-- scrollUntilVisible: { element: "Planlar ve HD", direction: UP, timeout: 8000 }
-- tapOn: "Planlar ve HD"
+- scrollUntilVisible: { element: "Planlar ve HD.*", direction: UP, timeout: 8000 }
+- tapOn: "Planlar ve HD.*"
 - waitForAnimationToEnd: { timeout: 1500 }
 - takeScreenshot: L-tr-2-plans
 - scrollUntilVisible: { element: "Şimdi değil", direction: DOWN, timeout: 8000 }
@@ -201,13 +201,13 @@ appId: com.prisra.tattoostencil
 - tapOn: { text: ".*Geri", index: 0 }
 - takeScreenshot: L-tr-0-home
 - tapOn: "Menü"
-- scrollUntilVisible: { element: "Dil", direction: DOWN, timeout: 8000 }
-- tapOn: "Dil"
-- scrollUntilVisible: { element: ".*日本語", direction: DOWN, timeout: 8000 }
-- tapOn: ".*日本語"
+- scrollUntilVisible: { element: "Dil.*", direction: DOWN, timeout: 8000 }
+- tapOn: "Dil.*"
+- scrollUntilVisible: { element: ".*日本語.*", direction: DOWN, timeout: 8000 }
+- tapOn: ".*日本語.*"
 - takeScreenshot: L-ja-1-menu
-- scrollUntilVisible: { element: "プランとHD", direction: UP, timeout: 8000 }
-- tapOn: "プランとHD"
+- scrollUntilVisible: { element: "プランとHD.*", direction: UP, timeout: 8000 }
+- tapOn: "プランとHD.*"
 - waitForAnimationToEnd: { timeout: 1500 }
 - takeScreenshot: L-ja-2-plans
 - scrollUntilVisible: { element: "今はしない", direction: DOWN, timeout: 8000 }

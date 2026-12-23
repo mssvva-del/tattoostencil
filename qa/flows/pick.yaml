@@ -23,7 +23,8 @@ appId: com.prisra.tattoostencil
 - runFlow:
     when: { platform: iOS }
     commands:
-      - tapOn: { text: "Photo, .*", index: 0, optional: true }
+      - extendedWaitUntil: { visible: "Photo, .*", timeout: 90000 }
+      - tapOn: { text: "Photo, .*", index: 0 }
       - waitForAnimationToEnd: { timeout: 3000 }
       - takeScreenshot: ${N}-crop
       - tapOn: { text: "Choose|Done", optional: true }

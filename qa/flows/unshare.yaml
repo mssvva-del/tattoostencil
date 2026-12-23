@@ -6,5 +6,7 @@ appId: com.prisra.tattoostencil
 - runFlow:
     when: { platform: iOS }
     commands:
-      - tapOn: { text: "Close", optional: true }
-      - runFlow: { when: { visible: "Save to Files" }, commands: [ { swipe: { start: "50%,45%", end: "50%,98%" } } ] }
+      - extendedWaitUntil: { visible: "Copy", timeout: 30000 }
+      - swipe: { start: "50%,61%", end: "50%,98%", duration: 300 }
+      - waitForAnimationToEnd: { timeout: 3000 }
+      - runFlow: { when: { visible: "Copy" }, commands: [ { tapOn: { point: "91%,11%" } }, { waitForAnimationToEnd: { timeout: 3000 } } ] }
