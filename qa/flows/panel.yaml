@@ -4,9 +4,9 @@ appId: com.prisra.tattoostencil
     times: 5
     while: { notVisible: "${EL}" }
     commands:
-      - swipe: { start: "30%,88%", end: "30%,70%", duration: 500 }
+      - swipe: { start: "30%,78%", end: "30%,60%", duration: 500 }
 - assertVisible: "${EL}"
-- runFlow: # buttons at the very bottom may be only half visible
-    when: { true: "${EL != 'Eraser' && EL != 'Undo'}" }
+- runFlow: # may be half visible, or (iOS) reported visible under the pinned export buttons
+    when: { true: "${EL != 'Undo'}" }
     commands:
-      - swipe: { start: "30%,88%", end: "30%,70%", duration: 500 }
+      - swipe: { start: "30%,78%", end: "30%,60%", duration: 500 }

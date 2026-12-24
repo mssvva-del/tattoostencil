@@ -11,6 +11,8 @@ appId: com.prisra.tattoostencil
 - runFlow: flows/ready.yaml
 - extendedWaitUntil: { visible: ".*New HD version", timeout: 10000 }
 - takeScreenshot: 05-outline
+- assertVisible: { text: "Export PDF", enabled: true } # pinned: no scrolling needed
+- assertVisible: { text: "Export PNG", enabled: true }
 - extendedWaitUntil: { visible: "Choose your plan", timeout: 15000 }
 - takeScreenshot: 05-plans-after-first-stencil
 - runFlow:

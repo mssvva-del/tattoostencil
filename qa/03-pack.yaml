@@ -29,7 +29,6 @@ appId: com.prisra.tattoostencil
 - repeat:
     times: 4
     commands:
-      - runFlow: { file: flows/panel.yaml, env: { EL: "Export PNG" } }
       - tapOn: "Export PNG"
       - runFlow: { file: flows/unshare.yaml, env: { N: "35" } }
       - runFlow: flows/ready.yaml
