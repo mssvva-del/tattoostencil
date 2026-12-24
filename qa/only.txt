@@ -1,1 +1,1 @@
-android-main android-small-old
+ios-small

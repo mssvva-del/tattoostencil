@@ -13,7 +13,9 @@ http.createServer(async (q, r) => {
   if (state === 'down') { code = 503; out = 'down'; }
   else if (j.op === 'redraw') { if (state === 'limit') { code = 402; out = 'free'; } else { await new Promise((f) => setTimeout(f, 1500)); out = HD; } }
   else {
-    const x = await fetch(REAL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+    // The runner's network can drop a kept-alive connection (EPIPE): retry instead of taking the whole server down.
+    const ask = () => fetch(REAL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+    const x = await ask().catch((e) => { console.log('retry', e.cause?.code); return ask(); }).catch((e) => new Response(String(e.cause?.code), { status: 502 }));
     code = x.status; out = Buffer.from(await x.arrayBuffer());
     for (const k of ['content-type', 'x-width-cm']) if (x.headers.get(k)) head[k] = x.headers.get(k);
   }
