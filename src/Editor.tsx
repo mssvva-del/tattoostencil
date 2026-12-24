@@ -186,7 +186,7 @@ export default function Editor({ src, init, trace, onBack, onPaywall }: {
         <Text style={{ color: C.accent, fontWeight: '700', textDecorationLine: 'underline' }}>{t('getHd')}</Text>
       </Pressable>}
 
-      <ScrollView style={{ maxHeight: '46%', backgroundColor: 'rgba(14,14,16,0.92)', borderTopWidth: 1, borderTopColor: C.line }} contentContainerStyle={{ padding: 16, paddingTop: 8 }}>
+      <ScrollView style={{ maxHeight: '37%', backgroundColor: 'rgba(14,14,16,0.92)', borderTopWidth: 1, borderTopColor: C.line }} contentContainerStyle={{ padding: 16, paddingTop: 8 }}>
         <Seg<Mode> value={params.mode} onChange={(mode) => p({ mode })}
           options={[{ id: 'outline', label: t('outline') }, { id: 'shade', label: t('shade') }, { id: 'bold', label: t('bold') }]} />
         {((!!art.current && Platform.OS !== 'web') || (limit && paid)) && <View style={[s.row, { marginTop: 10 }]}>
@@ -228,16 +228,17 @@ export default function Editor({ src, init, trace, onBack, onPaywall }: {
           </View>
         </View>
         <View style={[s.row, { marginTop: 16 }]}>
-          <Btn primary label={t('pdf')} onPress={() => doExport('pdf')} disabled={busy || !img} />
-          <Btn label={t('png')} onPress={() => doExport('png')} disabled={busy || !img} />
-        </View>
-        <View style={[s.row, { marginTop: 10 }]}>
           <Btn label={t('trace')} onPress={openTrace} disabled={busy || !img} />
         </View>
         {Platform.OS !== 'web' && <View style={[s.row, { marginTop: 10 }]}>
           <Btn label={t('share')} onPress={() => shareCard(card.current).catch(() => {})} disabled={busy || !img} />
         </View>}
       </ScrollView>
+      {/* outside the scroll: export was below the screen edge and easy to miss */}
+      <View style={[s.row, { paddingHorizontal: 16, paddingVertical: 10, backgroundColor: 'rgba(14,14,16,0.92)', borderTopWidth: 1, borderTopColor: C.line }]}>
+        <Btn primary label={t('pdf')} onPress={() => doExport('pdf')} disabled={busy || !img} />
+        <Btn label={t('png')} onPress={() => doExport('png')} disabled={busy || !img} />
+      </View>
       {layer && <Trace uri={layer} aspect={src.w / src.h} onClose={() => setLayer(null)} />}
       {img && <ShareCard ref={card} src={src.uri} stencil={img} aspect={src.w / src.h} />}
     </View>
