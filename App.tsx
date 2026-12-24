@@ -22,9 +22,7 @@ export default function App() {
   const [picking, setPicking] = useState(false); // picker is open or the photo is still loading (iCloud, big files)
   useEffect(() => {
     load().then(() => {
-      initPurchases();
-      // Soft plans screen once on first launch, with "Not now" (Sergey 18.12, IMPROVEMENTS_2026-12-18 B2). Store prices load meanwhile.
-      if (Platform.OS !== 'web' && !get().pro && !get().intro) { set({ intro: true }); setTimeout(() => { mark('paywall_seen'); setPaywall(true); }, 1500); }
+      initPurchases(); // no plans at launch: the Editor offers them once, after the first stencil (Sergey 24.12)
     });
   }, []);
 
@@ -44,7 +42,7 @@ export default function App() {
       <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
         <StatusBar style="light" />
         <View style={{ flex: 1, width: '100%', maxWidth: 720, alignSelf: 'center' }}>
-          {src ? <Editor key={src.id} src={src} init={init} trace={trace} onBack={() => setSrc(null)} onPaywall={() => { mark('paywall_seen'); setPaywall(true); }} />
+          {src ? <Editor key={src.id} src={src} init={init} trace={trace} onBack={() => setSrc(null)} onPaywall={() => { set({ intro: true }); mark('paywall_seen'); setPaywall(true); }} />
             : menu ? <Menu recent={state.recent} onOpen={open} onPlans={() => setPaywall(true)} onClose={() => setMenu(false)} />
               : <Home recent={Platform.OS === 'web' ? [] : state.recent} onPick={pick} onTrace={() => pick(false, true)} onOpen={open} onMenu={() => setMenu(true)} />}
           {picking && Platform.OS !== 'web' && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#0E0E10B0', justifyContent: 'center' }]}><ActivityIndicator size="large" color={C.accent} /></View>}
