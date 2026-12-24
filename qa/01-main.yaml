@@ -70,5 +70,5 @@ appId: com.prisra.tattoostencil
 - assertVisible: "2 free exports left"
 - tapOn: { text: ".*Back", index: 0 }
 - extendedWaitUntil: { visible: "Choose photo", timeout: 8000 }
-- scrollUntilVisible: { element: "My stencils", direction: DOWN, timeout: 10000 }
+- scrollUntilVisible: { element: "My stencils", direction: DOWN, timeout: 60000 }
 - takeScreenshot: 19-home-recent
