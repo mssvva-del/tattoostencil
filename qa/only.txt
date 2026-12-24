@@ -1,1 +1,1 @@
-ios-main ios-pay ios-small ios-langs
+android-main android-pay android-langs android-small-old android-real android-small
