@@ -8,6 +8,7 @@ import { deliver, saveArt, type Source } from './files';
 import { mark, userId } from './purchases';
 import { ShareCard, shareCard, type CardRef } from './ShareCard';
 import { t, usesLetter } from './i18n';
+import { offerPlans } from './limits';
 import { canExport, freeLeft, get, isPaid, remember, set } from './store';
 import Trace from './Trace';
 import { Btn, C, s, Seg, useBack } from './ui';
@@ -97,6 +98,13 @@ export default function Editor({ src, init, trace, onBack, onPaywall }: {
     }).catch(() => on && setErr(t('error'))).finally(() => on && setBusy(false));
     return () => { on = false; };
   }, [b64, params]);
+
+  // The first stencil is on screen: offer the plans once, after 4 quiet seconds. Any edit, export or tracing restarts the wait.
+  useEffect(() => {
+    if (!img || busy || live || layer || Platform.OS === 'web' || !offerPlans(get())) return;
+    const id = setTimeout(onPaywall, 4000);
+    return () => clearTimeout(id);
+  }, [img, busy, live, layer, strokes, tool, brush, width, unit, paper, mirror]);
 
   // Fit the image into the available area, keep its aspect.
   const box = useMemo(() => {

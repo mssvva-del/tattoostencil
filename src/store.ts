@@ -7,7 +7,7 @@ const KEY = 'tattoostencil.v1';
 
 export interface Recent { id: string; uri: string; art?: string; w: number; h: number; params: Params; strokes: Stroke[] } // art = saved HD line art
 // exports = free exports used; done = all successful exports (rating prompt); stenciled = first stencil seen
-// intro = soft plans screen already shown once on first launch
+// intro = plans screen already offered once (up to 1.4.1 at first launch, since 1.4.2 after the first stencil)
 // pack = bought +20 HD at least once: export stays open without a plan
 // lang = language picked in the menu (undefined = phone language)
 // hd = user's answer to "send pictures to Google Gemini for HD lines?" (undefined = not asked yet); session = email sign-in
