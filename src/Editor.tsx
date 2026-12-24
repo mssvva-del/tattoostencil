@@ -234,8 +234,8 @@ export default function Editor({ src, init, trace, onBack, onPaywall }: {
           <Btn label={t('share')} onPress={() => shareCard(card.current).catch(() => {})} disabled={busy || !img} />
         </View>}
       </ScrollView>
-      {/* outside the scroll: export was below the screen edge and easy to miss */}
-      <View style={[s.row, { paddingHorizontal: 16, paddingVertical: 10, backgroundColor: 'rgba(14,14,16,0.92)', borderTopWidth: 1, borderTopColor: C.line }]}>
+      {/* outside the scroll: export was below the screen edge and easy to miss. overflow: the button's glow must not show under the plans screen */}
+      <View style={[s.row, { overflow: 'hidden', paddingHorizontal: 16, paddingVertical: 10, backgroundColor: 'rgba(14,14,16,0.92)', borderTopWidth: 1, borderTopColor: C.line }]}>
         <Btn primary label={t('pdf')} onPress={() => doExport('pdf')} disabled={busy || !img} />
         <Btn label={t('png')} onPress={() => doExport('png')} disabled={busy || !img} />
       </View>
