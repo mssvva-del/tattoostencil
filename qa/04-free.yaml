@@ -3,12 +3,13 @@ appId: com.prisra.tattoostencil
 # "Basic only", 3 free exports, then plans; server down -> clear message
 - runScript: { file: flows/srv.js, env: { TO: ok } }
 - launchApp: { clearState: true, permissions: { all: allow } }
-- runFlow: flows/unplans.yaml
+- runFlow: flows/noplans.yaml
 - runFlow: { file: flows/pick.yaml, env: { BTN: "Choose photo", N: "40" } }
 - extendedWaitUntil: { visible: "HD line art", timeout: 420000 }
 - tapOn: "Basic only"
 - runFlow: flows/ready.yaml
 - takeScreenshot: 41-basic
+- runFlow: flows/unplans.yaml
 - repeat:
     times: 3
     commands:

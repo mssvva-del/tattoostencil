@@ -2,14 +2,7 @@ appId: com.prisra.tattoostencil
 ---
 - runScript: { file: flows/srv.js, env: { TO: ok } }
 - launchApp: { clearState: true, permissions: { all: unset } }
-- extendedWaitUntil: { visible: "Choose your plan", timeout: 60000 }
-- takeScreenshot: 01-plans
-- runFlow:
-    when: { platform: Android }
-    commands:
-      - back
-      - extendedWaitUntil: { notVisible: "Choose your plan", timeout: 5000 }
-- runFlow: { when: { platform: iOS }, file: flows/unplans.yaml }
+- runFlow: flows/noplans.yaml
 - takeScreenshot: 02-home
 - runFlow: { file: flows/pick.yaml, env: { BTN: "Choose photo", N: "03" } }
 - extendedWaitUntil: { visible: "HD line art", timeout: 120000 }
@@ -18,6 +11,17 @@ appId: com.prisra.tattoostencil
 - runFlow: flows/ready.yaml
 - extendedWaitUntil: { visible: ".*New HD version", timeout: 10000 }
 - takeScreenshot: 05-outline
+- extendedWaitUntil: { visible: "Choose your plan", timeout: 15000 }
+- takeScreenshot: 05-plans-after-first-stencil
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - back
+      - extendedWaitUntil: { notVisible: "Choose your plan", timeout: 5000 }
+- runFlow: { when: { platform: iOS }, file: flows/unplans.yaml }
+- extendedWaitUntil: { visible: "Choose your plan", timeout: 8000, optional: true } # offered once only
+- assertNotVisible: "Choose your plan"
+- assertVisible: ".*New HD version"
 - assertNotVisible: "Detail"
 - tapOn: "Shading"
 - runFlow: flows/ready.yaml

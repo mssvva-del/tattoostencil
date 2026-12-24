@@ -1,0 +1,6 @@
+appId: com.prisra.tattoostencil
+---
+# since 1.4.2 nothing covers the home screen at launch; 8 real seconds, the old window came after 1.5
+- extendedWaitUntil: { visible: "Choose photo", timeout: 60000 }
+- extendedWaitUntil: { visible: "Choose your plan", timeout: 8000, optional: true }
+- assertNotVisible: "Choose your plan"

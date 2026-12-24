@@ -3,7 +3,7 @@ appId: com.prisra.tattoostencil
 # second entry: Home -> Trace with camera -> photo -> tracing opens by itself
 - runScript: { file: flows/srv.js, env: { TO: ok } }
 - launchApp: { clearState: true, permissions: { all: allow } }
-- runFlow: flows/unplans.yaml
+- runFlow: flows/noplans.yaml
 # picker closed without a photo: back on Home, no spinner left
 - scrollUntilVisible: { element: "Choose photo", direction: DOWN, timeout: 10000 }
 - tapOn: "Choose photo"
@@ -20,3 +20,7 @@ appId: com.prisra.tattoostencil
 - extendedWaitUntil: { visible: "Lock", timeout: 60000 }
 - runFlow: flows/tracing.yaml
 - takeScreenshot: 21-trace-from-home
+- assertNotVisible: "Choose your plan" # never over the tracing screen
+- tapOn: ".*Back"
+- extendedWaitUntil: { visible: "Choose your plan", timeout: 15000 }
+- takeScreenshot: 23-plans-after-trace

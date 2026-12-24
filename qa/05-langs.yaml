@@ -2,11 +2,12 @@ appId: com.prisra.tattoostencil
 ---
 - runScript: { file: flows/srv.js, env: { TO: ok } }
 - launchApp: { clearState: true, permissions: { all: allow } }
-- runFlow: flows/unplans.yaml
+- runFlow: flows/noplans.yaml
 - runFlow: { file: flows/pick.yaml, env: { BTN: "Choose photo", N: "50" } }
 - extendedWaitUntil: { visible: "HD line art", timeout: 120000 }
 - tapOn: "Allow"
 - runFlow: flows/ready.yaml
+- runFlow: flows/unplans.yaml
 - tapOn: { text: ".*Back", index: 0 }
 - tapOn: "Menu"
 - scrollUntilVisible: { element: "Language.*", direction: DOWN, timeout: 8000 }
