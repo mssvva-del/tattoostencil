@@ -2,7 +2,7 @@ import Slider from '@react-native-community/slider';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Image, PanResponder, Platform, Pressable, ScrollView, Switch, Text, TextInput, View } from 'react-native';
 import Svg, { Polyline } from 'react-native-svg';
-import { exportFile, preview, redraw, traceLayer, type Mode, type Params, type Stroke } from './api';
+import { cutout, exportFile, preview, redraw, traceLayer, type Mode, type Params, type Stroke } from './api';
 import * as StoreReview from 'expo-store-review';
 import { deliver, saveArt, type Source } from './files';
 import { mark, userId } from './purchases';
@@ -54,6 +54,7 @@ export default function Editor({ src, init, trace, onBack, onPaywall }: {
   const sent = isHd && params.mode === 'shade' ? { ...params, photo: orig } : params;
   const [layer, setLayer] = useState<string | null>(null); // tracing mode is open with this image
   const autoTrace = useRef(!!trace); // came from "Trace with camera": open it once the first stencil is ready
+  const [full, setFull] = useState(''); // HD line art before "Remove background" (tap again = back to it)
   const b64Prev = useRef(''); // shown again if a new HD version can't be drawn
 
   useEffect(() => {
@@ -68,7 +69,7 @@ export default function Editor({ src, init, trace, onBack, onPaywall }: {
     });
     return () => { on = false; };
   }, [gen]);
-  const go = () => { setLimit(false); setNote(''); b64Prev.current = b64; setB64(''); setGen((g) => g + 1); };
+  const go = () => { setLimit(false); setNote(''); b64Prev.current = b64; setFull(''); setB64(''); setGen((g) => g + 1); };
   const paid = isPaid();
   useEffect(() => { if (paid && limit) go(); }, [paid]); // paid on the plans screen: draw the HD this picture was waiting for
   function newHd() {
@@ -78,6 +79,15 @@ export default function Editor({ src, init, trace, onBack, onPaywall }: {
   function back() {
     if (img) remember({ id: src.id, uri: src.uri, art: art.current, w: src.w, h: src.h, params, strokes });
     onBack();
+  }
+
+  async function toggleBg() {
+    setBusy(true); setErr('');
+    try {
+      const next = full || await cutout(b64, orig);
+      art.current = await saveArt(`${src.id}-bg${Date.now()}`, next).catch(() => art.current);
+      setFull(full ? '' : b64); setB64(next); mark('cutout');
+    } catch { setErr(t('error')); setBusy(false); }
   }
 
   async function openTrace() {
@@ -191,6 +201,9 @@ export default function Editor({ src, init, trace, onBack, onPaywall }: {
           options={[{ id: 'outline', label: t('outline') }, { id: 'shade', label: t('shade') }, { id: 'bold', label: t('bold') }]} />
         {((!!art.current && Platform.OS !== 'web') || (limit && paid)) && <View style={[s.row, { marginTop: 10 }]}>
           <Btn label={t('newHd')} onPress={newHd} disabled={busy} />
+        </View>}
+        {isHd && <View style={[s.row, { marginTop: 10 }]}>
+          <Btn label={t(full ? 'keepBg' : 'cutBg')} onPress={toggleBg} disabled={busy} />
         </View>}
         {(!isHd || params.mode === 'shade') && <>
           <Text style={s.label}>{t('detail')}</Text>

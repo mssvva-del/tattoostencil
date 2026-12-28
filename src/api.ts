@@ -39,6 +39,11 @@ export async function redraw(image: string, user: string | null): Promise<{ b64?
   } catch { return {}; }
 }
 
+/** HD line art without everything around the photo's main subject. Free. Returns PNG base64. */
+export async function cutout(image: string, photo: string): Promise<string> {
+  return toBase64((await post({ op: 'cutout', image, photo })).bytes);
+}
+
 /** Stencil with transparent paper for the tracing layer. Returns a PNG data URI. */
 export async function traceLayer(image: string, p: Params, strokes: Stroke[]): Promise<string> {
   const { bytes } = await post({ image, ...p, strokes, out: 'clear' });
