@@ -117,7 +117,7 @@ export const hasTrial = (p: Plan) => trials.has(p);
 
 /** Funnel step on the anonymous RevenueCat customer (install = customer created, purchase = RevenueCat itself).
  *  Only counters and dates, no images or personal data. */
-export function mark(step: 'first_stencil' | 'exports' | 'paywall_seen' | 'traced', value: string | number = new Date().toISOString()) {
+export function mark(step: 'first_stencil' | 'exports' | 'paywall_seen' | 'traced' | 'cutout', value: string | number = new Date().toISOString()) {
   if (WEB || MOCK || !key) return;
   RC.setAttributes({ [step]: String(value) }).catch(() => {});
 }
