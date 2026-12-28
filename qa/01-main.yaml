@@ -7,6 +7,7 @@ appId: com.prisra.tattoostencil
 - runFlow: { file: flows/pick.yaml, env: { BTN: "Choose photo", N: "03" } }
 - extendedWaitUntil: { visible: "HD line art", timeout: 120000 }
 - takeScreenshot: 04-consent
+- assertVisible: ".*Cloudflare.*" # 1.4.3: consent names the new model host
 - tapOn: "Allow"
 - runFlow: flows/ready.yaml
 - extendedWaitUntil: { visible: ".*New HD version", timeout: 10000 }
@@ -25,6 +26,15 @@ appId: com.prisra.tattoostencil
 - assertNotVisible: "Choose your plan"
 - assertVisible: ".*New HD version"
 - assertNotVisible: "Detail"
+- runFlow: { file: flows/panel.yaml, env: { EL: "Remove background" } }
+- tapOn: "Remove background"
+- runFlow: flows/ready.yaml
+- extendedWaitUntil: { visible: "Bring background back", timeout: 30000 }
+- takeScreenshot: 05-no-background
+- tapOn: "Bring background back"
+- extendedWaitUntil: { visible: "Remove background", timeout: 30000 }
+- runFlow: flows/ready.yaml
+- runFlow: flows/panelup.yaml
 - tapOn: "Shading"
 - runFlow: flows/ready.yaml
 - assertVisible: "Detail"
