@@ -50,6 +50,10 @@ appId: com.prisra.tattoostencil
 - swipe: { start: "40%,20%", end: "60%,40%", duration: 800 }
 - takeScreenshot: 08-erased
 - runFlow: { file: flows/panel.yaml, env: { EL: "Undo" } }
+- runFlow: # small iPhone: with the background button Undo sits under the pinned export buttons
+    when: { platform: iOS }
+    commands:
+      - swipe: { start: "30%,78%", end: "30%,60%", duration: 500 }
 - tapOn: "Undo"
 - assertNotVisible: "Undo"
 - tapOn: "View"
