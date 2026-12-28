@@ -25,14 +25,14 @@ export async function preview(image: string, p: Params): Promise<string> {
   return `data:image/png;base64,${toBase64(bytes)}`;
 }
 
-/** HD line art (image model, once per picked image). b64 = PNG to use as the new source;
+/** HD line art (image model, once per picked image). ai 'cf' = this user agreed to Cloudflare, not Google (server/_redraw.py). b64 = PNG to use as the new source;
  *  limit = quota used up; nothing = no user / network / model error -> caller keeps the basic stencil. */
 export async function redraw(image: string, user: string | null): Promise<{ b64?: string; limit?: 'free' | 'pro' }> {
   if (!user) return {};
   try {
     const anon = user.startsWith('web:'); // anonymous web: guidesdaily counts 3 free per device / 6 per IP a day
     const r = await fetch(anon ? 'https://tattoostencil-web.vercel.app/api/ts' : API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(anon ? { op: 'free', device: user.slice(4), image } : { op: 'redraw', image, user }) });
+      body: JSON.stringify(anon ? { op: 'free', ai: 'cf', device: user.slice(4), image } : { op: 'redraw', ai: 'cf', image, user }) });
     if (r.status === 402) return { limit: (await r.text()) === 'pro' ? 'pro' : 'free' };
     if (!r.ok) return {};
     return { b64: toBase64(new Uint8Array(await r.arrayBuffer())) };

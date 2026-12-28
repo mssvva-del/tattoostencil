@@ -10,9 +10,9 @@ export interface Recent { id: string; uri: string; art?: string; w: number; h: n
 // intro = plans screen already offered once (up to 1.4.1 at first launch, since 1.4.2 after the first stencil)
 // pack = bought +20 HD at least once: export stays open without a plan
 // lang = language picked in the menu (undefined = phone language)
-// hd = user's answer to "send pictures to Google Gemini for HD lines?" (undefined = not asked yet); session = email sign-in
+// cf = user's answer to "send pictures to Cloudflare for HD lines?" (undefined = not asked yet; up to 1.4.2 it was `hd`, about Google); session = email sign-in
 export interface Session { user: string; token: string; email: string }
-interface State { exports: number; done: number; stenciled: boolean; rated: boolean; pro: boolean; pack?: boolean; hd?: boolean; lang?: string; intro?: boolean; session?: Session; recent: Recent[] }
+interface State { exports: number; done: number; stenciled: boolean; rated: boolean; pro: boolean; pack?: boolean; cf?: boolean; lang?: string; intro?: boolean; session?: Session; recent: Recent[] }
 
 let state: State = { exports: 0, done: 0, stenciled: false, rated: false, pro: false, recent: [] };
 const subs = new Set<() => void>();

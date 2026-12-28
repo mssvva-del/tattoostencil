@@ -17,12 +17,12 @@ type Tool = 'view' | 'erase' | 'brush';
 
 /** Apple 5.1.2(i): ask once before any picture goes to a third-party AI. No = basic stencil forever (until reinstall). */
 function consent(): Promise<boolean> {
-  const hd = get().hd;
-  if (hd !== undefined) return Promise.resolve(hd);
-  if (Platform.OS === 'web') { const ok = window.confirm(`${t('hdTitle')}\n\n${t('hdAsk')}`); set({ hd: ok }); return Promise.resolve(ok); } // RN-web Alert has no buttons
+  const cf = get().cf;
+  if (cf !== undefined) return Promise.resolve(cf);
+  if (Platform.OS === 'web') { const ok = window.confirm(`${t('hdTitle')}\n\n${t('hdAsk')}`); set({ cf: ok }); return Promise.resolve(ok); } // RN-web Alert has no buttons
   return new Promise((done) => Alert.alert(t('hdTitle'), t('hdAsk'), [
-    { text: t('hdBasic'), style: 'cancel', onPress: () => { set({ hd: false }); done(false); } },
-    { text: t('hdAllow'), onPress: () => { set({ hd: true }); done(true); } },
+    { text: t('hdBasic'), style: 'cancel', onPress: () => { set({ cf: false }); done(false); } },
+    { text: t('hdAllow'), onPress: () => { set({ cf: true }); done(true); } },
   ], { cancelable: false }));
 }
 
